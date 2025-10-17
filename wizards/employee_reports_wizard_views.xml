@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Vista para reportes de INGRESO -->
+    <record id="view_employee_reports_wizard_ingreso_form" model="ir.ui.view">
+        <field name="name">employee.reports.wizard.ingreso.form</field>
+        <field name="model">employee.reports.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Seleccionar Documentos de Ingreso">
+                <group>
+                    <field name="employee_id" readonly="1"/>
+                    <field name="report_type" invisible="1"/>
+                </group>
+
+                <group string="Reportes de Ingreso - Seleccione los documentos a incluir:">
+                    <group>
+                        <field name="report_ingreso_01"/>
+                        <field name="report_ingreso_02"/>
+                        <field name="report_ingreso_03"/>
+                        <field name="report_ingreso_04"/>
+                        <field name="report_ingreso_05"/>
+                        <field name="report_ingreso_06"/>
+                        <field name="report_ingreso_07"/>
+                        <field name="report_ingreso_08"/>
+                    </group>
+                    <group>
+                        <field name="report_ingreso_09"/>
+                        <field name="report_ingreso_10"/>
+                        <field name="report_ingreso_11"/>
+                        <field name="report_ingreso_12"/>
+                        <field name="report_ingreso_13"/>
+                        <field name="report_ingreso_14"/>
+                        <field name="report_ingreso_15"/>
+                    </group>
+                </group>
+
+                <footer>
+                    <button name="action_generate_reports" type="object" string="Generar ZIP" class="btn-primary"/>
+                    <button string="Cancelar" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Vista para reportes de SALIDA -->
+    <record id="view_employee_reports_wizard_salida_form" model="ir.ui.view">
+        <field name="name">employee.reports.wizard.salida.form</field>
+        <field name="model">employee.reports.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Seleccionar Documentos de Salida">
+                <group>
+                    <field name="employee_id" readonly="1"/>
+                    <field name="report_type" invisible="1"/>
+                </group>
+
+                <group string="Reportes de Salida - Seleccione los documentos a incluir:">
+                    <group>
+                        <field name="report_salida_01"/>
+                        <field name="report_salida_02"/>
+                        <field name="report_salida_03"/>
+                        <field name="report_salida_04"/>
+                        <field name="report_salida_05"/>
+                    </group>
+                </group>
+
+                <footer>
+                    <button name="action_generate_reports" type="object" string="Generar ZIP" class="btn-primary"/>
+                    <button string="Cancelar" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Acción de ventana para Ingreso -->
+    <record id="action_employee_reports_wizard_ingreso" model="ir.actions.act_window">
+        <field name="name">Seleccionar Documentos de Ingreso</field>
+        <field name="res_model">employee.reports.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_employee_reports_wizard_ingreso_form"/>
+        <field name="target">new</field>
+        <field name="context">{'default_report_type': 'ingreso'}</field>
+    </record>
+
+    <!-- Acción de ventana para Salida -->
+    <record id="action_employee_reports_wizard_salida" model="ir.actions.act_window">
+        <field name="name">Seleccionar Documentos de Salida</field>
+        <field name="res_model">employee.reports.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_employee_reports_wizard_salida_form"/>
+        <field name="target">new</field>
+        <field name="context">{'default_report_type': 'salida'}</field>
+    </record>
+</odoo>
