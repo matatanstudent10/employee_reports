@@ -1,5 +1,4 @@
 # -*- coding: utf-8 -*-
-
 from odoo import models, api
 from docx import Document
 from docx.shared import Pt, Inches, RGBColor
@@ -10,138 +9,173 @@ import io
 import base64
 import logging
 import os
+import tempfile
+from datetime import datetime
 
-_logger = logging.getLogger(__name__)
-
-
-class ReporteIngreso07(models.Model):
+class hr_employee(models.Model):
     _inherit = 'hr.employee'
-
-    def _set_cell_border(self, cell, **kwargs):
-        """Establecer bordes de celda en tabla Word."""
-        tc = cell._element
-        tcPr = tc.get_or_add_tcPr()
-
-        for edge in ('top', 'left', 'bottom', 'right'):
-            edge_data = kwargs.get(edge)
-            if edge_data:
-                tag = f'w:{edge}'
-                element = OxmlElement(tag)
-                element.set(qn('w:val'), 'single')
-                element.set(qn('w:sz'), '4')
-                element.set(qn('w:space'), '0')
-                element.set(qn('w:color'), '000000')
-                tcPr.append(element)
-
-    def _set_cell_background(self, cell, fill):
-        """Establecer color de fondo de celda."""
-        shading_elm = OxmlElement('w:shd')
-        shading_elm.set(qn('w:fill'), fill)
-        cell._element.get_or_add_tcPr().append(shading_elm)
-
-    def _add_header_ingreso_07(self, section, title):
-        """Agregar encabezado con logo y título."""
+    
+    def _add_header_ingreso_07(self, section):
         header = section.header
-        header_table = header.add_table(rows=1, cols=3, width=Inches(7.7))
-        header_table.autofit = False
-
-        # Logo izquierda
-        left_cell = header_table.rows[0].cells[0]
-        left_cell.width = Inches(1.8)
-        logo_paragraph = left_cell.paragraphs[0]
-
-        try:
-            if self.company_id.logo:
-                logo_data = base64.b64decode(self.company_id.logo)
-                logo_path = f'/tmp/logo_{self.company_id.id}.png'
-                with open(logo_path, 'wb') as f:
-                    f.write(logo_data)
-                run = logo_paragraph.add_run()
-                run.add_picture(logo_path, width=Inches(1.3))
-                try:
-                    os.remove(logo_path)
-                except:
-                    pass
-            else:
-                run = logo_paragraph.add_run(self.company_id.name or 'EMPRESA')
-                run.font.name = 'Gisha'
-                run.font.size = Pt(10)
-                run.bold = True
-        except Exception as e:
-            _logger.warning(f'No se pudo agregar logo: {e}')
-            run = logo_paragraph.add_run(self.company_id.name or 'EMPRESA')
-            run.font.name = 'Gisha'
-            run.font.size = Pt(10)
-            run.bold = True
-
-        # Título centro
-        center_cell = header_table.rows[0].cells[1]
-        center_cell.width = Inches(4.0)
-        center_paragraph = center_cell.paragraphs[0]
-        center_paragraph.alignment = WD_ALIGN_PARAGRAPH.CENTER
-        run = center_paragraph.add_run(title)
-        run.bold = True
-        run.font.name = 'Gisha'
-        run.font.size = Pt(14)
-        run.font.color.rgb = RGBColor(0, 0, 0)
-
-        # Código derecha
-        right_cell = header_table.rows[0].cells[2]
-        right_cell.width = Inches(1.9)
-        right_paragraph = right_cell.paragraphs[0]
-        right_paragraph.alignment = WD_ALIGN_PARAGRAPH.RIGHT
-        run = right_paragraph.add_run('Código: FGH-19\n')
-        run.font.name = 'Gisha'
-        run.font.size = Pt(8)
-        run.bold = True
-        run = right_paragraph.add_run('Fecha de vigencia:\n04/08/2025')
-        run.font.name = 'Gisha'
-        run.font.size = Pt(7)
-
+        header_ingreso_07 = header.paragraphs[0]
+        header_run = header_ingreso_07.add_run()
+        header_run.add_text("\t Solicitud afiliacion AFC")
+        header_run.font.size = Pt(12)
+        header_run.font.color.rgb = RGBColor(0, 0, 0)
+        header_run.font.name = ('Gisha')
+        header_run.font.bold = True
+        
+        
+    @api.model
+    def _meses_dict(self):
+        return {
+            1: 'Enero', 2: 'Febrero', 3: 'Marzo', 4: 'Abril',
+            5: 'Mayo', 6: 'Junio', 7: 'Julio', 8: 'Agosto',
+            9: 'Septiembre', 10: 'Octubre', 11: 'Noviembre', 12: 'Diciembre'
+        }
+        
+        
     def generate_reporte_ingreso_07_docx(self):
-        """Genera el documento Word de Afiliación Cesantías."""
         self.ensure_one()
-
         document = Document()
         section = document.sections[0]
-        section.page_height = Inches(11)
-        section.page_width = Inches(8.5)
-        section.top_margin = Inches(1.2)
-        section.bottom_margin = Inches(0.5)
-        section.left_margin = Inches(0.5)
-        section.right_margin = Inches(0.5)
-        section.header_distance = Inches(0.25)
+        self._add_header_ingreso_07(section)
+        
+        fecha_hoy = datetime.now()
+        meses = self._meses_dict()
+        fecha_formateada = f'Medellín, {fecha_hoy.day:02d} de {meses[fecha_hoy.month]} del {fecha_hoy.year}'
+        fecha_para = document.add_paragraph()
+        fecha_run = fecha_para.add_run()
+        fecha_run.add_text(fecha_formateada)
+        fecha_run.font.size = Pt(12)
+        fecha_run.font.color.rgb = RGBColor(255, 0, 0)
+        fecha_run.font.name = ('Gisha')
+        
+        document.add_paragraph()
+        document.add_paragraph()
+        
+        entidad = document.add_paragraph()
+        run = entidad.add_run()
+        run.add_text("Señores")
+        run.font.size = Pt(12)
+        run.font.color.rgb = RGBColor(0, 0, 0)
+        run.font.name = ('Gisha')
 
-        self._add_header_ingreso_07(section, 'AFILIACIÓN CESANTÍAS')
+        
+        entidad2 = document.add_paragraph()
+        run = entidad2.add_run()
+        run.add_text("EMPAQUETADURAS Y EMPAQUES S.A.")
+        run.font.size = Pt(12)
+        run.font.color.rgb = RGBColor(0, 0, 0)
+        run.font.name = ('Gisha')
+        run.font.bold = True
+        
+        entidad3 = document.add_paragraph()
+        run = entidad3.add_run()
+        run.add_text("La ciudad")
+        run.font.size = Pt(12)
+        run.font.color.rgb = RGBColor(0, 0, 0)
+        run.font.name = ('Gisha')
+        
+        document.add_paragraph()
+        document.add_paragraph()
+        
+        asunto = document.add_paragraph()
+        run = asunto.add_run()
+        run.add_text("Asunto:")
+        run.font.size = Pt(12)
+        run.font.color.rgb = RGBColor(0, 0, 0)
+        run.font.name = ('Gisha')
+        run.font.bold = True
+        run2 = asunto.add_run(" Solicitud afiliacion a AFC")
+        run2.font.size = Pt(12)
+        run2.font.color.rgb = RGBColor(0, 0, 0)
+        run2.font.name = ('Gisha')
+        
+        document.add_paragraph()
+        
+        saludo = document.add_paragraph()
+        run = saludo.add_run()
+        run.add_text("Cordial saludo")
+        run.font.size = Pt(12)
+        run.font.color.rgb = RGBColor(0, 0, 0)
+        run.font.name = ('Gisha')
+        
+        document.add_paragraph()
+        document.add_paragraph()
+        
+        nombre = str(self.name)
+        cedula = str(self.identification_id)
+        certifi = document.add_paragraph()
 
-        # Información del empleado
-        info_table = document.add_table(rows=4, cols=2)
-        info_table.style = 'Table Grid'
+        run1 = certifi.add_run("Yo ")
+        run1.font.size = Pt(12)
+        run1.font.color.rgb = RGBColor(0, 0, 0)
+        run1.font.name = 'Gisha'
 
-        labels = ['Nombre:', 'Identificación:', 'Cargo:', 'Fecha de Ingreso:']
-        values = [
-            self.name or '',
-            self.identification_id or '',
-            self.job_id.name if self.job_id else '',
-            self.contract_id.date_start.strftime('%d/%m/%Y') if self.contract_id and self.contract_id.date_start else ''
-        ]
+        run2 = certifi.add_run(nombre)
+        run2.font.size = Pt(12)
+        run2.font.color.rgb = RGBColor(0, 0, 0)
+        run2.font.name = 'Gisha'
+        run2.font.underline = True
 
-        for idx, (label, value) in enumerate(zip(labels, values)):
-            cell = info_table.rows[idx].cells[0]
-            cell.text = label
-            cell.paragraphs[0].runs[0].font.bold = True
-            cell.paragraphs[0].runs[0].font.size = Pt(10)
-            cell.paragraphs[0].runs[0].font.name = 'Gisha'
-            self._set_cell_background(cell, 'D9D9D9')
+        run3 = certifi.add_run()
+        run3.add_text(f' con cédula de ciudadanía')
+        run3.font.size = Pt(12)
+        run3.font.color.rgb = RGBColor(0, 0, 0)
+        run3.font.name = 'Gisha'
+        
+        run4 = certifi.add_run(cedula)
+        run4.font.size = Pt(12)
+        run4.font.color.rgb = RGBColor(0, 0, 0)
+        run4.font.name = 'Gisha'
+        run4.font.underline = True
+        
+        run5 = certifi.add_run(" certifico que no tengo AFC y deseo afiliarme en la AFC ___________________________________")
+        run5.font.size = Pt(12)
+        run5.font.color.rgb = RGBColor(0, 0, 0)
+        run5.font.name = 'Gisha'
+        
+        
+        document.add_paragraph()
+        document.add_paragraph()
 
-            info_table.rows[idx].cells[1].text = value
-            info_table.rows[idx].cells[1].paragraphs[0].runs[0].font.size = Pt(8)
-            info_table.rows[idx].cells[1].paragraphs[0].runs[0].font.name = 'Gisha'
-
-        # Guardar en memoria
+        despedida = document.add_paragraph()
+        run = despedida.add_run()
+        run.add_text("Cordial saludo")
+        run.font.size = Pt(12)
+        run.font.color.rgb = RGBColor(0, 0, 0)
+        run.font.name = 'Gisha'
+        
+        document.add_paragraph()
+        document.add_paragraph()
+        
+        linea = document.add_paragraph()
+        run = linea.add_run()
+        run.add_text("__________________________________________________________________")
+        run.font.size = Pt(12)
+        run.font.color.rgb = RGBColor(0, 0, 0)
+        run.font.name = 'Gisha'
+        
+        manual_cc = document.add_paragraph()
+        run = manual_cc.add_run()
+        run.add_text("C.C")
+        run.font.size = Pt(12)
+        run.font.color.rgb = RGBColor(0, 0, 0)
+        run.font.name = 'Gisha'
+        run.font.bold = True
+        
+        
+        
+        
+        
+        #al final del maqueteado debo guardar en memoria el archivo y retornar los bytes + el nombre del archivo
         buffer = io.BytesIO()
         document.save(buffer)
         buffer.seek(0)
-
-        filename = f"Afiliacion_Cesantias_{self.name.replace(' ', '_')}.docx"
+        
+        safe_name = (self.name or 'sin_nombre').replace(' ', '_')
+        filename = f"Solicitud_Afiliacion_AFC_{safe_name}.docx"
         return buffer.read(), filename
+        
+        
