@@ -5,8 +5,8 @@ Documentos de ingreso:
 4. Evaluación a la inducción✅
 5. Hoja de vida corporativa. ✅
 6. Afiliación a pensión ✅
-7. Afiliación a cesantías
-8. Contrato laboral 
+7. Afiliación a cesantías ✅
+8. Contrato laboral  ✅
 9. Cartas de prorroga
 10. Otrosí de ingreso. 
 11. Carta  Manejo de Software
