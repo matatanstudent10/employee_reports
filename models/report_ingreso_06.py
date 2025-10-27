@@ -207,36 +207,16 @@ class ReporteIngreso06(models.Model):
         document.add_paragraph()
         document.add_paragraph()
 
-        # Cuerpo de la carta (nombre, cedula y AFP — con espacios subrayados simulados con guiones bajos)
-        cuerpo_para = document.add_paragraph()
-        run1 = cuerpo_para.add_run('Yo ')
-        run1.font.name = 'Gisha'
-        run1.font.size = Pt(11)
-
-        # Si tienes datos reales los puedes insertar en lugar de los guiones bajos
-        run2 = cuerpo_para.add_run('_' * 50)
-        run2.font.name = 'Gisha'
-        run2.font.size = Pt(11)
-
-        run3 = cuerpo_para.add_run(' con cédula de ciudadanía ')
-        run3.font.name = 'Gisha'
-        run3.font.size = Pt(11)
-
-        run4 = cuerpo_para.add_run('_' * 20)
-        run4.font.name = 'Gisha'
-        run4.font.size = Pt(11)
-
-        run5 = cuerpo_para.add_run(' certifico que no tengo AFP y deseo afiliarme en la AFP ')
-        run5.font.name = 'Gisha'
-        run5.font.size = Pt(11)
-
-        run6 = cuerpo_para.add_run('_' * 25)
-        run6.font.name = 'Gisha'
-        run6.font.size = Pt(11)
-
-        run7 = cuerpo_para.add_run('.')
-        run7.font.name = 'Gisha'
-        run7.font.size = Pt(11)
+        # Cuerpo de la carta usando plantilla
+        texto_cuerpo = f'Yo {"_" * 50} con cédula de ciudadanía {"_" * 20} certifico que no tengo AFP y deseo afiliarme en la AFP {"_" * 25}.'
+        self._add_templated_paragraph(
+            document,
+            'solicitud_afiliacion_afp_cuerpo',
+            default_text=texto_cuerpo,
+            bold_words=['AFP'],
+            font_name='Gisha',
+            font_size=11
+        )
 
         document.add_paragraph()
         document.add_paragraph()

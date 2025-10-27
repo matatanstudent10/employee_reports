@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 
 from odoo import models, api
+from datetime import datetime
 from docx import Document
 from docx.shared import Pt, Inches, RGBColor
 from docx.enum.text import WD_ALIGN_PARAGRAPH
@@ -17,29 +18,7 @@ _logger = logging.getLogger(__name__)
 class ReporteSalida05(models.Model):
     _inherit = 'hr.employee'
 
-    def _set_cell_border(self, cell, **kwargs):
-        """Establecer bordes de celda en tabla Word."""
-        tc = cell._element
-        tcPr = tc.get_or_add_tcPr()
-
-        for edge in ('top', 'left', 'bottom', 'right'):
-            edge_data = kwargs.get(edge)
-            if edge_data:
-                tag = f'w:{edge}'
-                element = OxmlElement(tag)
-                element.set(qn('w:val'), 'single')
-                element.set(qn('w:sz'), '4')
-                element.set(qn('w:space'), '0')
-                element.set(qn('w:color'), '000000')
-                tcPr.append(element)
-
-    def _set_cell_background(self, cell, fill):
-        """Establecer color de fondo de celda."""
-        shading_elm = OxmlElement('w:shd')
-        shading_elm.set(qn('w:fill'), fill)
-        cell._element.get_or_add_tcPr().append(shading_elm)
-
-    def _add_header_salida_05(self, section, title):
+    def _add_header_salida_05(self, section):
         """Agregar encabezado con logo y título."""
         header = section.header
         header_table = header.add_table(rows=1, cols=3, width=Inches(7.7))
@@ -47,7 +26,7 @@ class ReporteSalida05(models.Model):
 
         # Logo izquierda
         left_cell = header_table.rows[0].cells[0]
-        left_cell.width = Inches(1.8)
+        left_cell.width = Inches(4)
         logo_paragraph = left_cell.paragraphs[0]
 
         try:
@@ -57,7 +36,7 @@ class ReporteSalida05(models.Model):
                 with open(logo_path, 'wb') as f:
                     f.write(logo_data)
                 run = logo_paragraph.add_run()
-                run.add_picture(logo_path, width=Inches(1.3))
+                run.add_picture(logo_path, width=Inches(3))
                 try:
                     os.remove(logo_path)
                 except:
@@ -74,70 +53,164 @@ class ReporteSalida05(models.Model):
             run.font.size = Pt(10)
             run.bold = True
 
-        # Título centro
-        center_cell = header_table.rows[0].cells[1]
-        center_cell.width = Inches(4.0)
-        center_paragraph = center_cell.paragraphs[0]
-        center_paragraph.alignment = WD_ALIGN_PARAGRAPH.CENTER
-        run = center_paragraph.add_run(title)
-        run.bold = True
-        run.font.name = 'Gisha'
-        run.font.size = Pt(14)
-        run.font.color.rgb = RGBColor(0, 0, 0)
-
-        # Código derecha
-        right_cell = header_table.rows[0].cells[2]
-        right_cell.width = Inches(1.9)
-        right_paragraph = right_cell.paragraphs[0]
-        right_paragraph.alignment = WD_ALIGN_PARAGRAPH.RIGHT
-        run = right_paragraph.add_run('Código: FGH-32\n')
-        run.font.name = 'Gisha'
-        run.font.size = Pt(8)
-        run.bold = True
-        run = right_paragraph.add_run('Fecha de vigencia:\n04/08/2025')
-        run.font.name = 'Gisha'
-        run.font.size = Pt(7)
-
+    
     def generate_reporte_salida_05_docx(self):
         """Genera el documento Word de Reporte de Salida 05."""
         self.ensure_one()
 
         document = Document()
         section = document.sections[0]
-        section.page_height = Inches(11)
-        section.page_width = Inches(8.5)
-        section.top_margin = Inches(1.2)
-        section.bottom_margin = Inches(0.5)
-        section.left_margin = Inches(0.5)
-        section.right_margin = Inches(0.5)
-        section.header_distance = Inches(0.25)
+        self._add_header_salida_05(section)
 
-        self._add_header_salida_05(section, 'REPORTE DE SALIDA 05')
+        meses = {1:'enero', 2:'febrero', 3:'marzo', 4:'abril', 5:'mayo', 6:'junio', 7:'julio', 8:'agosto', 9:'septiembre', 10:'octubre', 11:'noviembre', 12:'diciembre'}
+        fecha_actual = datetime.now()
+        fecha_actual_str = f"{fecha_actual.day} de {meses[fecha_actual.month]} de {fecha_actual.year}"
+        
+        fecha = document.add_paragraph()
+        run = fecha.add_run()
+        run.add_text(f'Medellín, {fecha_actual_str}')
+        run.font.name = 'Gisha'
+        run.font.size = Pt(12)
+        run.font.color.rgb = RGBColor(255, 0, 0)
+        
+        document.add_paragraph()
+        
+        tittle = document.add_paragraph()
+        run = tittle.add_run()
+        run.add_text('Señores')
+        run.font.name = 'Gisha'
+        run.font.size = Pt(12)
+        run.add_break()
+        run2 = tittle.add_run()
+        run2.add_text('FONDO DE PENSIONES Y CESANTIAS XXXXXXXXXXXXXX')
+        run2.font.name = 'Gisha'
+        run2.font.size = Pt(12)
+        run2.font.bold = True
+        run2.add_break()
+        run3 = tittle.add_run()
+        run3.add_text('Medellín')
+        run3.font.name = 'Gisha'
+        run3.font.size = Pt(12)
+        
+        document.add_paragraph()
+        
+        asunto = document.add_paragraph()
+        run = asunto.add_run()
+        run.add_text('REF:')
+        run.font.name = 'Gisha'
+        run.font.size = Pt(12)
+        run.font.bold = True
+        run2 = asunto.add_run()
+        run2.add_text(' CERTIFICACIÓN')
+        run2.font.name = 'Gisha'
+        run2.font.size = Pt(12)
+        
+        document.add_paragraph()
+        document.add_paragraph()
+        content = document.add_paragraph()
+        content.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
+        run = content.add_run()
+        run.add_text('Certificamos que ')
+        run.font.name = 'Gisha'
+        run.font.size = Pt(12)
+        
+        run2 = content.add_run()
+        run2.add_text(self.name or "")
+        run2.font.name = 'Gisha'
+        run2.font.size = Pt(12)
+        run2.font.bold = True
+        
+        run3 = content.add_run()
+        run3.add_text(', identificado con la Cédula de Ciudadania No. ')
+        run3.font.name = 'Gisha'
+        run3.font.size = Pt(12)
+        
+        run4 = content.add_run()
+        run4.add_text(self.identification_id or "")
+        run4.font.name = 'Gisha'
+        run4.font.size = Pt(12)
+        run4.font.bold = True
+        
+        run5 = content.add_run()
+        run5.add_text(', estuvo vinculado a la empresa desde el ')
+        run5.font.name = 'Gisha'
+        run5.font.size = Pt(12)
+        
+        run6 = content.add_run()
+        run6.add_text(f'{self.first_contract_date.day} de {meses[self.first_contract_date.month]} de {self.first_contract_date.year}')
+        run6.font.name = 'Gisha'
+        run6.font.size = Pt(12)
+        run6.font.bold = True
+        run6.font.color.rgb = RGBColor(255, 0, 0)
+        
+        run7 = content.add_run()
+        run7.add_text(' hasta el ')
+        run7.font.name = 'Gisha'
+        run7.font.size = Pt(12)
+        
+        run8 = content.add_run()
+        run8.add_text(fecha_actual_str or "")
+        run8.font.name = 'Gisha'
+        run8.font.size = Pt(12)
+        run8.font.bold = True
+        run8.font.color.rgb = RGBColor(255, 0, 0)
+        
+        
+        document.add_paragraph()
+        
+        objective = document.add_paragraph()
+        run = objective.add_run()
+        run.add_text('Este certificado se expide para efectos de entrega de cesantías.')
+        run.font.name = 'Gisha'
+        run.font.size = Pt(12)
+        
+        document.add_paragraph()
+        document.add_paragraph()
+        
+        farawell = document.add_paragraph()
+        run = farawell.add_run()
+        run.add_text('Cordialmente,')
+        run.font.name = 'Gisha'
+        run.font.size = Pt(12)
+        
+        document.add_paragraph()
+        document.add_paragraph()
+        document.add_paragraph()
+        dir_sig = document.add_paragraph()
+        run = dir_sig.add_run()
+        run.add_text('LAURA RODRIGUEZ PADILLA')
+        run.font.name = 'Gisha'
+        run.font.size = Pt(12)
+        run.font.bold = True
+        run.font.color.rgb = RGBColor(255, 0, 0)
 
-        # Información del empleado
-        info_table = document.add_table(rows=4, cols=2)
-        info_table.style = 'Table Grid'
-
-        labels = ['Nombre:', 'Identificación:', 'Cargo:', 'Fecha de Ingreso:']
-        values = [
-            self.name or '',
-            self.identification_id or '',
-            self.job_id.name if self.job_id else '',
-            self.contract_id.date_start.strftime('%d/%m/%Y') if self.contract_id and self.contract_id.date_start else ''
-        ]
-
-        for idx, (label, value) in enumerate(zip(labels, values)):
-            cell = info_table.rows[idx].cells[0]
-            cell.text = label
-            cell.paragraphs[0].runs[0].font.bold = True
-            cell.paragraphs[0].runs[0].font.size = Pt(10)
-            cell.paragraphs[0].runs[0].font.name = 'Gisha'
-            self._set_cell_background(cell, 'D9D9D9')
-
-            info_table.rows[idx].cells[1].text = value
-            info_table.rows[idx].cells[1].paragraphs[0].runs[0].font.size = Pt(8)
-            info_table.rows[idx].cells[1].paragraphs[0].runs[0].font.name = 'Gisha'
-
+        run3 = dir_sig.add_run()
+        run3.add_text('\t\tRecibido: _____________________________')
+        run3.font.name = 'Gisha'
+        run3.font.size = Pt(12)
+        run3.font.bold = True
+        
+        run3.add_break()
+        
+        run2 = dir_sig.add_run()
+        run2.add_text('Directora de Gestión Humana')
+        run2.font.name = 'Gisha'
+        run2.font.size = Pt(12)
+        run2.font.bold = True
+        run2.font.color.rgb = RGBColor(255, 0, 0)
+        
+        run4 = dir_sig.add_run()
+        run4.add_text('\t\tC.C')
+        run4.font.name = 'Gisha'
+        run4.font.size = Pt(12)
+        run4.font.bold = True
+        
+        
+        
+        
+        
+        
+        
         # Guardar en memoria
         buffer = io.BytesIO()
         document.save(buffer)

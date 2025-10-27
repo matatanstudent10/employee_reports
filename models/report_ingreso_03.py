@@ -471,20 +471,25 @@ class ReporteIngreso03(models.Model):
         ]
         add_area('14. Evaluación de la\nInducción', temas_14, 'Asistente Gestión\nHumana/Responsable en\nla regional')
 
-        # Nota al final
-        nota_para = document.add_paragraph()
-        nota_para.space_before = Pt(4)
-        run = nota_para.add_run('* Los puntos 8.0, 9.0, 10 y 11 aplican solo para operarios de producción y el punto 12 aplica solo para operarios de producción que vayan a laborar en planta 4.')
-        run.font.name = 'Gisha'
-        run.font.size = Pt(7)
-        run.italic = True
+        # Nota al final usando plantilla
+        self._add_templated_paragraph(
+            document,
+            'induccion_nota_operarios',
+            default_text='* Los puntos 8.0, 9.0, 10 y 11 aplican solo para operarios de producción y el punto 12 aplica solo para operarios de producción que vayan a laborar en planta 4.',
+            font_name='Gisha',
+            font_size=7,
+            space_before=4
+        )
 
-        # Confirmación
-        confirm_para = document.add_paragraph()
-        confirm_para.space_before = Pt(8)
-        run = confirm_para.add_run('Confirmo que los ítems señalados con ☑ fueron recibidos y comprendidos en su totalidad')
-        run.font.name = 'Gisha'
-        run.font.size = Pt(8)
+        # Confirmación usando plantilla
+        self._add_templated_paragraph(
+            document,
+            'induccion_confirmacion',
+            default_text='Confirmo que los ítems señalados con ☑ fueron recibidos y comprendidos en su totalidad',
+            font_name='Gisha',
+            font_size=8,
+            space_before=8
+        )
 
         # Firma
         document.add_paragraph()

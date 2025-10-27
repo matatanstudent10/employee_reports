@@ -39,10 +39,10 @@ class ReporteSalida01(models.Model):
         shading_elm.set(qn('w:fill'), fill)
         cell._element.get_or_add_tcPr().append(shading_elm)
 
-    def _add_header_salida_01(self, section, title):
-        """Agregar encabezado con logo y título."""
+    def _add_header_salida_01(self, section):
+        """Agregar encabezado con logo, titulo y codigo."""
         header = section.header
-        header_table = header.add_table(rows=1, cols=3, width=Inches(7.7))
+        header_table = header.add_table(rows=1, cols=3, width=Inches(7.5))
         header_table.autofit = False
 
         # Logo izquierda
@@ -63,85 +63,226 @@ class ReporteSalida01(models.Model):
                 except:
                     pass
             else:
-                run = logo_paragraph.add_run(self.company_id.name or 'EMPRESA')
+                run = logo_paragraph.add_run(self.company_id.name or 'EMPAQUETADURAS Y EMPAQUES S.A.')
                 run.font.name = 'Gisha'
-                run.font.size = Pt(10)
+                run.font.size = Pt(8)
                 run.bold = True
         except Exception as e:
             _logger.warning(f'No se pudo agregar logo: {e}')
-            run = logo_paragraph.add_run(self.company_id.name or 'EMPRESA')
+            run = logo_paragraph.add_run(self.company_id.name or 'EMPAQUETADURAS Y EMPAQUES S.A.')
             run.font.name = 'Gisha'
-            run.font.size = Pt(10)
+            run.font.size = Pt(8)
             run.bold = True
 
-        # Título centro
+        # Titulo centro
         center_cell = header_table.rows[0].cells[1]
         center_cell.width = Inches(4.0)
         center_paragraph = center_cell.paragraphs[0]
         center_paragraph.alignment = WD_ALIGN_PARAGRAPH.CENTER
-        run = center_paragraph.add_run(title)
+        run = center_paragraph.add_run("LISTA DE CHEQUEO DE RETIRO  DE\nEMPRESA")
         run.bold = True
         run.font.name = 'Gisha'
-        run.font.size = Pt(14)
+        run.font.size = Pt(11)
         run.font.color.rgb = RGBColor(0, 0, 0)
 
-        # Código derecha
+        # Codigo derecha
         right_cell = header_table.rows[0].cells[2]
-        right_cell.width = Inches(1.9)
+        right_cell.width = Inches(1.7)
         right_paragraph = right_cell.paragraphs[0]
-        right_paragraph.alignment = WD_ALIGN_PARAGRAPH.RIGHT
-        run = right_paragraph.add_run('Código: FGH-28\n')
+        right_paragraph.alignment = WD_ALIGN_PARAGRAPH.LEFT
+        run = right_paragraph.add_run('Codigo: FGH-24\n')
         run.font.name = 'Gisha'
         run.font.size = Pt(8)
-        run.bold = True
-        run = right_paragraph.add_run('Fecha de vigencia:\n04/08/2025')
+        run.bold = False
+        run = right_paragraph.add_run('Fecha Vigencia: 20 de septiembre de 2023.')
         run.font.name = 'Gisha'
         run.font.size = Pt(7)
 
     def generate_reporte_salida_01_docx(self):
-        """Genera el documento Word de Reporte de Salida 01."""
+        """Genera el documento Word de Lista de Chequeo de Retiro de Empresa."""
         self.ensure_one()
 
         document = Document()
         section = document.sections[0]
         section.page_height = Inches(11)
         section.page_width = Inches(8.5)
-        section.top_margin = Inches(1.2)
+        # Margenes tipo estrecho (narrow)
+        section.top_margin = Inches(0.5)
         section.bottom_margin = Inches(0.5)
         section.left_margin = Inches(0.5)
         section.right_margin = Inches(0.5)
-        section.header_distance = Inches(0.25)
+        section.header_distance = Inches(0.2)
 
-        self._add_header_salida_01(section, 'REPORTE DE SALIDA 01')
+        self._add_header_salida_01(section)
 
-        # Información del empleado
+        # Espaciado minimo
+        p_space = document.add_paragraph()
+        p_space.paragraph_format.space_before = Pt(2)
+        p_space.paragraph_format.space_after = Pt(2)
+
+        # TABLA DE INFORMACION DEL EMPLEADO
         info_table = document.add_table(rows=4, cols=2)
         info_table.style = 'Table Grid'
 
-        labels = ['Nombre:', 'Identificación:', 'Cargo:', 'Fecha de Ingreso:']
+        # Ajustar anchos de columnas: label pequeño, valor grande
+        for row in info_table.rows:
+            row.cells[0].width = Inches(1.2)  # Label mas pequeño
+            row.cells[1].width = Inches(6.3)  # Valor mas grande
+
+        labels = ['Nombre :', 'Cedula:', 'Ciudad:', 'Cargo:']
         values = [
             self.name or '',
             self.identification_id or '',
-            self.job_id.name if self.job_id else '',
-            self.contract_id.date_start.strftime('%d/%m/%Y') if self.contract_id and self.contract_id.date_start else ''
+            self.work_location_id.name or '',
+            self.job_id.name if self.job_id else ''
         ]
 
         for idx, (label, value) in enumerate(zip(labels, values)):
-            cell = info_table.rows[idx].cells[0]
-            cell.text = label
-            cell.paragraphs[0].runs[0].font.bold = True
-            cell.paragraphs[0].runs[0].font.size = Pt(10)
-            cell.paragraphs[0].runs[0].font.name = 'Gisha'
-            self._set_cell_background(cell, 'D9D9D9')
+            cell_label = info_table.rows[idx].cells[0]
+            p = cell_label.paragraphs[0]
+            p.paragraph_format.space_before = Pt(2)
+            p.paragraph_format.space_after = Pt(2)
+            run = p.add_run(label)
+            run.font.name = 'Gisha'
+            run.font.size = Pt(10)
+            run.font.bold = True
 
-            info_table.rows[idx].cells[1].text = value
-            info_table.rows[idx].cells[1].paragraphs[0].runs[0].font.size = Pt(8)
-            info_table.rows[idx].cells[1].paragraphs[0].runs[0].font.name = 'Gisha'
+            cell_value = info_table.rows[idx].cells[1]
+            cell_value.text = value
+
+        # Espaciado minimo
+        p_space = document.add_paragraph()
+        p_space.paragraph_format.space_before = Pt(2)
+        p_space.paragraph_format.space_after = Pt(2)
+
+        # TABLA DE DOCUMENTOS
+        doc_table = document.add_table(rows=15, cols=3)
+        doc_table.style = 'Table Grid'
+
+        # Ajustar anchos de columnas: documento grande, checkbox y N/A pequeños
+        for row in doc_table.rows:
+            row.cells[0].width = Inches(6.2)  # Documento mas grande
+            row.cells[1].width = Inches(0.5)  # Checkbox pequeño
+            row.cells[2].width = Inches(0.8)  # N/A pequeño
+
+        # Header de la tabla
+        header_cells = doc_table.rows[0].cells
+        header_cells[0].text = 'Documento'
+        header_cells[1].text = chr(0x2611)  # Checkbox symbol
+        header_cells[2].text = 'N/A'
+
+        for cell in header_cells:
+            p = cell.paragraphs[0]
+            p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+            p.paragraph_format.space_before = Pt(2)
+            p.paragraph_format.space_after = Pt(2)
+            if cell.paragraphs[0].runs:
+                cell.paragraphs[0].runs[0].font.name = 'Gisha'
+                cell.paragraphs[0].runs[0].font.size = Pt(10)
+                cell.paragraphs[0].runs[0].font.bold = True
+
+        # Items de documentos
+        documentos = [
+            "Documento de finalizacion relacion laboral (Carta de renuncia, terminacion de contrato: u otro)",
+            "Retiro de la ARL",
+            "Paz y Salvo debidamente diligenciado",
+            "Pago de los ultimos tres meses de seguridad social",
+            "Carta para examenes de retiro",
+            "Carta para subsidio al desempleo",
+            "Carta para retiro de cesantias",
+            "Carta laboral de retiro",
+            "Liquidacion de contrato",
+            "Soporte de pagos realizados por la empresa de las deducciones de la liquidacion (cuota de banco, embargos, fondo de empleados, etc.)",
+            "Hoja de salario",
+            "Formato de entrega de dotacion",
+            "Soporte de retiro EPS",
+            "Entrevista de retiros, si aplica"
+        ]
+
+        for idx, doc in enumerate(documentos):
+            row = doc_table.rows[idx + 1]
+
+            # Columna de documento
+            cell_doc = row.cells[0]
+            p = cell_doc.paragraphs[0]
+            p.paragraph_format.space_before = Pt(2)
+            p.paragraph_format.space_after = Pt(2)
+            run = p.add_run(doc)
+            run.font.name = 'Gisha'
+            run.font.size = Pt(10)
+
+            # Columna checkbox (vacia)
+            cell_check = row.cells[1]
+            cell_check.text = ''
+
+            # Columna N/A (vacia)
+            cell_na = row.cells[2]
+            cell_na.text = ''
+
+        # Espaciado
+        p_space = document.add_paragraph()
+        p_space.paragraph_format.space_before = Pt(4)
+        p_space.paragraph_format.space_after = Pt(4)
+
+        # SECCION VALIDA
+        p_valida = document.add_paragraph()
+        run = p_valida.add_run("Valida")
+        run.font.name = 'Gisha'
+        run.font.size = Pt(10)
+        run.font.bold = True
+
+        # Linea para firma
+        p_linea = document.add_paragraph()
+        p_linea.paragraph_format.space_before = Pt(20)
+        run = p_linea.add_run("_" * 50)
+        run.font.name = 'Gisha'
+        run.font.size = Pt(10)
+
+        # Espaciado
+        p_space = document.add_paragraph()
+        p_space.paragraph_format.space_before = Pt(4)
+        p_space.paragraph_format.space_after = Pt(4)
+
+        # SECCION OBSERVACIONES
+        p_obs = document.add_paragraph()
+        run = p_obs.add_run("Observaciones:")
+        run.font.name = 'Gisha'
+        run.font.size = Pt(10)
+        run.font.bold = True
+
+        # Bullet 1
+        p_bullet1 = document.add_paragraph()
+        p_bullet1.paragraph_format.space_before = Pt(2)
+        p_bullet1.paragraph_format.space_after = Pt(2)
+        run = p_bullet1.add_run("• El personal que se desempeno como Aprendiz no le aplica los siguientes documentos: Carta para retiro de cesantias, hoja de salario, Carta de subsidio al desempleo y la liquidacion definitiva se entendera como pagos pendientes del aprendiz la hora de su finalizacion de practica o retiro.")
+        run.font.name = 'Gisha'
+        run.font.size = Pt(10)
+
+        # Bullet 2
+        p_bullet2 = document.add_paragraph()
+        p_bullet2.paragraph_format.space_before = Pt(2)
+        p_bullet2.paragraph_format.space_after = Pt(2)
+        run = p_bullet2.add_run("• Todos los anteriormente descritos deben estar debidamente firmados con numero de documento de identidad.")
+        run.font.name = 'Gisha'
+        run.font.size = Pt(10)
+
+        # Espaciado para version
+        p_space = document.add_paragraph()
+        p_space.paragraph_format.space_before = Pt(6)
+        p_space.paragraph_format.space_after = Pt(2)
+
+        # VERSION 06 en esquina inferior derecha
+        p_version = document.add_paragraph()
+        p_version.alignment = WD_ALIGN_PARAGRAPH.RIGHT
+        run = p_version.add_run("Version 06")
+        run.font.name = 'Gisha'
+        run.font.size = Pt(9)
 
         # Guardar en memoria
         buffer = io.BytesIO()
         document.save(buffer)
         buffer.seek(0)
 
-        filename = f"Reporte_Salida_01_{self.name.replace(' ', '_')}.docx"
+        safe_name = (self.name or 'sin_nombre').replace(' ', '_')
+        filename = f"Lista_Chequeo_Retiro_{safe_name}.docx"
         return buffer.read(), filename

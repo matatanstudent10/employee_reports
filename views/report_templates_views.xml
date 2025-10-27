@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Vista Tree -->
+    <record id="view_report_template_tree" model="ir.ui.view">
+        <field name="name">employee.report.template.tree</field>
+        <field name="model">employee.report.template</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="report_type"/>
+                <field name="active"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Vista Form -->
+    <record id="view_report_template_form" model="ir.ui.view">
+        <field name="name">employee.report.template.form</field>
+        <field name="model">employee.report.template</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="code"/>
+                        </group>
+                        <group>
+                            <field name="report_type"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+                    <group string="Formato">
+                        <group>
+                            <field name="font_name"/>
+                            <field name="font_size"/>
+                        </group>
+                        <group>
+                            <field name="bold_words" placeholder="Palabra1, Palabra2, Palabra3"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="content" widget="text" placeholder="Escribe aqui el texto sin formato HTML. Puedes usar {nombre_empleado}, {fecha}, etc. como variables."/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Accion -->
+    <record id="action_report_template" model="ir.actions.act_window">
+        <field name="name">Plantillas de Reportes</field>
+        <field name="res_model">employee.report.template</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('active', '=', True)]</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Crea tu primera plantilla de texto
+            </p>
+            <p>
+                Aqui puedes configurar los textos que se usan en los reportes.
+                Esto te permite cambiar el contenido sin modificar codigo.
+            </p>
+            <p>
+                <strong>Nota:</strong> Por defecto solo se muestran plantillas activas.
+                Para ver archivados, ve a Configuración > Técnico > Datos de la Base de Datos > Modelos y busca "employee.report.template".
+            </p>
+        </field>
+    </record>
+
+    <!-- Menu -->
+    <menuitem
+        id="menu_report_templates"
+        name="Plantillas de Textos"
+        parent="hr.menu_hr_root"
+        action="action_report_template"
+        sequence="100"/>
+
+</odoo>

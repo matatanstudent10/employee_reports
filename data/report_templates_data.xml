@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- Plantillas para Report Ingreso 11 - Condiciones de Uso de Computadores -->
+        <record id="template_software_uso_equipos" model="employee.report.template">
+            <field name="name">Software - Uso de Equipos</field>
+            <field name="code">software_uso_equipos</field>
+            <field name="report_type">ingreso_11</field>
+            <field name="content">El empleado ha recibido como herramienta de trabajo un equipo de computo el cual contiene un SOFTWARE que pertenece a la empresa y que cumple con las disposiciones de ley. El empleado no esta autorizado para incorporar a los equipos de la empresa, ningun SOFTWARE diferente a los que ya ha incorporado la compania, debidamente autorizados y bajo las normas vigentes.</field>
+        </record>
+
+        <record id="template_software_investigacion" model="employee.report.template">
+            <field name="name">Software - Investigacion Administrativa</field>
+            <field name="code">software_investigacion</field>
+            <field name="report_type">ingreso_11</field>
+            <field name="content">Si se presentare una investigacion administrativa a la empresa y se encontrare en dicho equipo irregularidades que conduzcan a que sea la empresa la investigada, esta podra:</field>
+        </record>
+
+        <record id="template_software_punto1" model="employee.report.template">
+            <field name="name">Software - Punto 1 Consecuencias</field>
+            <field name="code">software_punto1</field>
+            <field name="report_type">ingreso_11</field>
+            <field name="content">Repetir contra el empleado todos los costos que tuviere que asumir en virtud del mal manejo dado por el empleado a la herramienta de trabajo.</field>
+        </record>
+
+        <record id="template_software_punto2" model="employee.report.template">
+            <field name="name">Software - Punto 2 Causal Despido</field>
+            <field name="code">software_punto2</field>
+            <field name="report_type">ingreso_11</field>
+            <field name="content">Sera causal de despido que el empleado incorporare SOFTWARE no autorizado en el equipo de la empresa con el cual trabaja.</field>
+        </record>
+
+    </data>
+</odoo>

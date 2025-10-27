@@ -287,20 +287,24 @@ class ReporteIngreso05(models.Model):
         run.font.name = 'Gisha'
         run.font.size = Pt(10)
 
-        # Nota
-        nota_para = document.add_paragraph()
-        nota_para.alignment = WD_ALIGN_PARAGRAPH.CENTER
-        run = nota_para.add_run('Nota: si no vive con sus hijos, por favor relacionarlos igualmente en la parte inferior.')
-        run.font.name = 'Gisha'
-        run.font.size = Pt(9)
-        run.italic = True
+        # Nota usando plantilla
+        self._add_templated_paragraph(
+            document,
+            'hoja_vida_nota_hijos',
+            default_text='Nota: si no vive con sus hijos, por favor relacionarlos igualmente en la parte inferior.',
+            alignment=WD_ALIGN_PARAGRAPH.CENTER,
+            font_name='Gisha',
+            font_size=9
+        )
 
-        nota2_para = document.add_paragraph()
-        nota2_para.alignment = WD_ALIGN_PARAGRAPH.CENTER
-        run = nota2_para.add_run('En el campo del nombre del Cónyuge, hijos y/o personas con las que vive')
-        run.font.name = 'Gisha'
-        run.font.size = Pt(9)
-        run.italic = True
+        self._add_templated_paragraph(
+            document,
+            'hoja_vida_nota_conyuge',
+            default_text='En el campo del nombre del Cónyuge, hijos y/o personas con las que vive',
+            alignment=WD_ALIGN_PARAGRAPH.CENTER,
+            font_name='Gisha',
+            font_size=9
+        )
 
         # Tabla de familiares
         familiares_table = document.add_table(rows=5, cols=5)
@@ -470,12 +474,14 @@ class ReporteIngreso05(models.Model):
 
         # Mensaje para diligenciar datos en la parte posterior
         document.add_paragraph()
-        mensaje_para = document.add_paragraph()
-        mensaje_para.alignment = WD_ALIGN_PARAGRAPH.CENTER
-        run = mensaje_para.add_run('Por favor diligencie los datos de la parte posterior')
-        run.font.name = 'Gisha'
-        run.font.size = Pt(10)
-        run.italic = True
+        self._add_templated_paragraph(
+            document,
+            'hoja_vida_mensaje_posterior',
+            default_text='Por favor diligencie los datos de la parte posterior',
+            alignment=WD_ALIGN_PARAGRAPH.CENTER,
+            font_name='Gisha',
+            font_size=10
+        )
 
         # ============ PÁGINA 2: TÍTULOS, EMERGENCIA Y FIRMA ============
         document.add_page_break()
@@ -512,13 +518,14 @@ class ReporteIngreso05(models.Model):
 
         # Nota final
         nota_final = document.add_paragraph()
-        run1 = nota_final.add_run('Nota: ')
-        run1.font.name = 'Gisha'
-        run1.font.size = Pt(9)
-        run1.bold = True
-        run2 = nota_final.add_run('El suministrar esta información en su totalidad es de carácter obligatorio para todos los empleados, de igual forma aclaramos que los datos aquí registrados gozarán de absoluta reserva y confidencialidad.')
-        run2.font.name = 'Gisha'
-        run2.font.size = Pt(9)
+        self._add_templated_paragraph(
+            document,
+            'hoja_vida_nota_final',
+            default_text='Nota: El suministrar esta información en su totalidad es de carácter obligatorio para todos los empleados, de igual forma aclaramos que los datos aquí registrados gozarán de absoluta reserva y confidencialidad.',
+            bold_words=['Nota:'],
+            font_name='Gisha',
+            font_size=9
+        )
 
         document.add_paragraph()
         document.add_paragraph()

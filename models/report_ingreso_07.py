@@ -104,37 +104,19 @@ class hr_employee(models.Model):
         document.add_paragraph()
         document.add_paragraph()
         
+        # Párrafo de certificación usando plantilla
         nombre = str(self.name)
         cedula = str(self.identification_id)
-        certifi = document.add_paragraph()
+        texto_certificacion = f"Yo {nombre} con cédula de ciudadanía {cedula} certifico que no tengo AFC y deseo afiliarme en la AFC ___________________________________"
 
-        run1 = certifi.add_run("Yo ")
-        run1.font.size = Pt(12)
-        run1.font.color.rgb = RGBColor(0, 0, 0)
-        run1.font.name = 'Gisha'
-
-        run2 = certifi.add_run(nombre)
-        run2.font.size = Pt(12)
-        run2.font.color.rgb = RGBColor(0, 0, 0)
-        run2.font.name = 'Gisha'
-        run2.font.underline = True
-
-        run3 = certifi.add_run()
-        run3.add_text(f' con cédula de ciudadanía')
-        run3.font.size = Pt(12)
-        run3.font.color.rgb = RGBColor(0, 0, 0)
-        run3.font.name = 'Gisha'
-        
-        run4 = certifi.add_run(cedula)
-        run4.font.size = Pt(12)
-        run4.font.color.rgb = RGBColor(0, 0, 0)
-        run4.font.name = 'Gisha'
-        run4.font.underline = True
-        
-        run5 = certifi.add_run(" certifico que no tengo AFC y deseo afiliarme en la AFC ___________________________________")
-        run5.font.size = Pt(12)
-        run5.font.color.rgb = RGBColor(0, 0, 0)
-        run5.font.name = 'Gisha'
+        self._add_templated_paragraph(
+            document,
+            'solicitud_afiliacion_afc_certificacion',
+            default_text=texto_certificacion,
+            bold_words=[nombre, cedula, 'AFC'],
+            font_name='Gisha',
+            font_size=12
+        )
         
         
         document.add_paragraph()

@@ -1,5 +1,13 @@
 # -*- coding: utf-8 -*-
 
+# IMPORTANTE: El orden de importación es crítico
+# 1. report_templates - Define employee.report.template
+# 2. report_base - Define report.base.helper (modelo abstracto)
+# 3. hr_employee - Hereda de hr.employee y report.base.helper
+# 4. Reportes - Heredan de hr.employee (que ya tiene report.base.helper)
+
+from . import report_templates
+from . import report_base
 from . import hr_employee
 
 # Reportes de Ingreso

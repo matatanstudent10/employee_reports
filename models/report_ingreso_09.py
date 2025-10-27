@@ -10,6 +10,7 @@ import io
 import base64
 import logging
 import os
+from datetime import datetime
 
 _logger = logging.getLogger(__name__)
 
@@ -17,38 +18,11 @@ _logger = logging.getLogger(__name__)
 class ReporteIngreso09(models.Model):
     _inherit = 'hr.employee'
 
-    def _set_cell_border(self, cell, **kwargs):
-        """Establecer bordes de celda en tabla Word."""
-        tc = cell._element
-        tcPr = tc.get_or_add_tcPr()
-
-        for edge in ('top', 'left', 'bottom', 'right'):
-            edge_data = kwargs.get(edge)
-            if edge_data:
-                tag = f'w:{edge}'
-                element = OxmlElement(tag)
-                element.set(qn('w:val'), 'single')
-                element.set(qn('w:sz'), '4')
-                element.set(qn('w:space'), '0')
-                element.set(qn('w:color'), '000000')
-                tcPr.append(element)
-
-    def _set_cell_background(self, cell, fill):
-        """Establecer color de fondo de celda."""
-        shading_elm = OxmlElement('w:shd')
-        shading_elm.set(qn('w:fill'), fill)
-        cell._element.get_or_add_tcPr().append(shading_elm)
-
-    def _add_header_ingreso_09(self, section, title):
-        """Agregar encabezado con logo y título."""
-        header = section.header
-        header_table = header.add_table(rows=1, cols=3, width=Inches(7.7))
-        header_table.autofit = False
-
-        # Logo izquierda
-        left_cell = header_table.rows[0].cells[0]
-        left_cell.width = Inches(1.8)
-        logo_paragraph = left_cell.paragraphs[0]
+    def _add_logo_header(self, document):
+        """Agregar logo en la parte superior del documento."""
+        logo_paragraph = document.add_paragraph()
+        logo_paragraph.paragraph_format.space_before = Pt(0)
+        logo_paragraph.paragraph_format.space_after = Pt(24)
 
         try:
             if self.company_id.logo:
@@ -57,91 +31,143 @@ class ReporteIngreso09(models.Model):
                 with open(logo_path, 'wb') as f:
                     f.write(logo_data)
                 run = logo_paragraph.add_run()
-                run.add_picture(logo_path, width=Inches(1.3))
+                run.add_picture(logo_path, width=Inches(2.5))
                 try:
                     os.remove(logo_path)
                 except:
                     pass
             else:
-                run = logo_paragraph.add_run(self.company_id.name or 'EMPRESA')
+                # Si no hay logo, mostrar nombre de la empresa
+                run = logo_paragraph.add_run(self.company_id.name or 'EMPAQUETADURAS Y EMPAQUES S.A.')
                 run.font.name = 'Gisha'
-                run.font.size = Pt(10)
-                run.bold = True
+                run.font.size = Pt(14)
+                run.font.bold = True
         except Exception as e:
             _logger.warning(f'No se pudo agregar logo: {e}')
-            run = logo_paragraph.add_run(self.company_id.name or 'EMPRESA')
+            run = logo_paragraph.add_run(self.company_id.name or 'EMPAQUETADURAS Y EMPAQUES S.A.')
             run.font.name = 'Gisha'
-            run.font.size = Pt(10)
-            run.bold = True
-
-        # Título centro
-        center_cell = header_table.rows[0].cells[1]
-        center_cell.width = Inches(4.0)
-        center_paragraph = center_cell.paragraphs[0]
-        center_paragraph.alignment = WD_ALIGN_PARAGRAPH.CENTER
-        run = center_paragraph.add_run(title)
-        run.bold = True
-        run.font.name = 'Gisha'
-        run.font.size = Pt(14)
-        run.font.color.rgb = RGBColor(0, 0, 0)
-
-        # Código derecha
-        right_cell = header_table.rows[0].cells[2]
-        right_cell.width = Inches(1.9)
-        right_paragraph = right_cell.paragraphs[0]
-        right_paragraph.alignment = WD_ALIGN_PARAGRAPH.RIGHT
-        run = right_paragraph.add_run('Código: FGH-21\n')
-        run.font.name = 'Gisha'
-        run.font.size = Pt(8)
-        run.bold = True
-        run = right_paragraph.add_run('Fecha de vigencia:\n04/08/2025')
-        run.font.name = 'Gisha'
-        run.font.size = Pt(7)
+            run.font.size = Pt(14)
+            run.font.bold = True
 
     def generate_reporte_ingreso_09_docx(self):
-        """Genera el documento Word de Cartas Prórroga."""
+        """Genera el documento Word de Carta de Prorroga."""
         self.ensure_one()
 
         document = Document()
         section = document.sections[0]
         section.page_height = Inches(11)
         section.page_width = Inches(8.5)
-        section.top_margin = Inches(1.2)
-        section.bottom_margin = Inches(0.5)
-        section.left_margin = Inches(0.5)
-        section.right_margin = Inches(0.5)
-        section.header_distance = Inches(0.25)
+        section.top_margin = Inches(1.0)
+        section.bottom_margin = Inches(1.0)
+        section.left_margin = Inches(1.2)
+        section.right_margin = Inches(1.2)
 
-        self._add_header_ingreso_09(section, 'CARTAS PRÓRROGA')
+        # Agregar logo
+        self._add_logo_header(document)
 
-        # Información del empleado
-        info_table = document.add_table(rows=4, cols=2)
-        info_table.style = 'Table Grid'
+        # Fecha
+        fecha_paragraph = document.add_paragraph()
+        fecha_paragraph.paragraph_format.space_before = Pt(0)
+        fecha_paragraph.paragraph_format.space_after = Pt(24)
+        ciudad = self.company_id.city or 'Medellin'
+        fecha_actual = datetime.now()
+        meses = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio',
+                 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre']
+        fecha_texto = f"{ciudad}, {fecha_actual.day} de {meses[fecha_actual.month - 1]} de {fecha_actual.year}"
+        run_fecha = fecha_paragraph.add_run(fecha_texto)
+        run_fecha.font.name = 'Gisha'
+        run_fecha.font.size = Pt(12)
 
-        labels = ['Nombre:', 'Identificación:', 'Cargo:', 'Fecha de Ingreso:']
-        values = [
-            self.name or '',
-            self.identification_id or '',
-            self.job_id.name if self.job_id else '',
-            self.contract_id.date_start.strftime('%d/%m/%Y') if self.contract_id and self.contract_id.date_start else ''
-        ]
+        # Senor (a):
+        parrafo_senor = document.add_paragraph()
+        parrafo_senor.paragraph_format.space_before = Pt(24)
+        parrafo_senor.paragraph_format.space_after = Pt(0)
+        run_senor = parrafo_senor.add_run("Senor (a):")
+        run_senor.font.name = 'Gisha'
+        run_senor.font.size = Pt(15)
 
-        for idx, (label, value) in enumerate(zip(labels, values)):
-            cell = info_table.rows[idx].cells[0]
-            cell.text = label
-            cell.paragraphs[0].runs[0].font.bold = True
-            cell.paragraphs[0].runs[0].font.size = Pt(10)
-            cell.paragraphs[0].runs[0].font.name = 'Gisha'
-            self._set_cell_background(cell, 'D9D9D9')
+        # Nombre del empleado (negrita e italica)
+        nombre_paragraph = document.add_paragraph()
+        nombre_paragraph.paragraph_format.space_before = Pt(0)
+        nombre_paragraph.paragraph_format.space_after = Pt(0)
+        run_nombre = nombre_paragraph.add_run(self.name or 'NOMBRE EMPLEADO')
+        run_nombre.font.name = 'Gisha'
+        run_nombre.font.size = Pt(15)
+        run_nombre.font.bold = True
+        run_nombre.font.italic = True
 
-            info_table.rows[idx].cells[1].text = value
-            info_table.rows[idx].cells[1].paragraphs[0].runs[0].font.size = Pt(8)
-            info_table.rows[idx].cells[1].paragraphs[0].runs[0].font.name = 'Gisha'
+        # Ciudad
+        ciudad_paragraph = document.add_paragraph()
+        ciudad_paragraph.paragraph_format.space_before = Pt(0)
+        ciudad_paragraph.paragraph_format.space_after = Pt(24)
+        run_ciudad = ciudad_paragraph.add_run("Ciudad")
+        run_ciudad.font.name = 'Gisha'
+        run_ciudad.font.size = Pt(15)
+        # Espacio en blanco
+        document.add_paragraph()
+        # Respetado Senor:
+        respetado_paragraph = document.add_paragraph()
+        respetado_paragraph.paragraph_format.space_before = Pt(24)
+        respetado_paragraph.paragraph_format.space_after = Pt(12)
+        run_respetado = respetado_paragraph.add_run("Respetado Senor:")
+        run_respetado.font.name = 'Gisha'
+        run_respetado.font.size = Pt(12)
+        document.add_paragraph()
+        # Cuerpo del mensaje
+        # Calcular fecha de terminacion del contrato
+        fecha_terminacion = ""
+        if self.contract_id and self.contract_id.date_end:
+            fecha_fin = self.contract_id.date_end
+            fecha_terminacion = f"{fecha_fin.day} de {meses[fecha_fin.month - 1]} de {fecha_fin.year}"
+        else:
+            fecha_terminacion = "proximamente"
+
+        # Mensaje principal usando plantilla
+        self._add_templated_paragraph(
+            document,
+            'carta_prorroga_mensaje',
+            default_text=f"Se le Informa que su contrato de trabajo se le termina el proximo {fecha_terminacion}.",
+            alignment=WD_ALIGN_PARAGRAPH.JUSTIFY,
+            font_name='Gisha',
+            font_size=12,
+            space_before=0,
+            space_after=24
+        )
+        document.add_paragraph()
+        document.add_paragraph()
+        # Por sus servicios, gracias
+        gracias_paragraph = document.add_paragraph()
+        gracias_paragraph.paragraph_format.space_before = Pt(0)
+        gracias_paragraph.paragraph_format.space_after = Pt(72)
+        run_gracias = gracias_paragraph.add_run("Por sus servicios, gracias.")
+        run_gracias.font.name = 'Gisha'
+        run_gracias.font.size = Pt(12)
+        document.add_paragraph()
+
+        # Firma - Nombre
+        firma_nombre_paragraph = document.add_paragraph()
+        firma_nombre_paragraph.paragraph_format.space_before = Pt(48)
+        firma_nombre_paragraph.paragraph_format.space_after = Pt(0)
+        run_firma_nombre = firma_nombre_paragraph.add_run("LAURA RODRIGUEZ PADILLA")
+        run_firma_nombre.font.name = 'Gisha'
+        run_firma_nombre.font.size = Pt(12)
+        run_firma_nombre.font.bold = True
+        run_firma_nombre.font.italic = True
+
+        # Firma - Cargo
+        firma_cargo_paragraph = document.add_paragraph()
+        firma_cargo_paragraph.paragraph_format.space_before = Pt(0)
+        firma_cargo_paragraph.paragraph_format.space_after = Pt(0)
+        run_firma_cargo = firma_cargo_paragraph.add_run("Directora de Gestion Humana")
+        run_firma_cargo.font.name = 'Gisha'
+        run_firma_cargo.font.size = Pt(12)
+        run_firma_cargo.font.italic = True
 
         # Guardar en memoria
         buffer = io.BytesIO()
         document.save(buffer)
         buffer.seek(0)
 
-        filename = f"Cartas_Prorroga_{self.name.replace(' ', '_')}.docx"
+        safe_name = (self.name or 'sin_nombre').replace(' ', '_')
+        filename = f"Carta_Prorroga_{safe_name}.docx"
         return buffer.read(), filename

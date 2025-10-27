@@ -22,8 +22,11 @@
     'data': [
         # Seguridad
         'security/ir.model.access.csv',
+        # Datos (comentado temporalmente por permisos - crear plantillas manualmente)
+        # 'data/report_templates_data.xml',
         # Vistas
         'views/hr_employee_views.xml',
+        'views/report_templates_views.xml',
         # Wizards
         'wizards/employee_reports_wizard_views.xml',
     ],

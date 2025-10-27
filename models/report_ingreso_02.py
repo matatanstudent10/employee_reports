@@ -115,19 +115,16 @@ class ReporteIngreso02(models.Model):
         self._add_header_ingreso_02(section, 'REPORTE DE INGRESOS')
 
         # Párrafo introductorio
-        intro_para = document.add_paragraph()
-        intro_text = intro_para.add_run(
-            'Este reporte será diligenciado una vez se identifique la necesidad de ingreso de un empleado nuevo a la compañía y a su vez el candidato '
-            'esté listo para la vinculación cumpliendo con todos los requisitos de la compañía, se realiza con el fin de adelantar dichos procesos de '
-            'vinculación en aspectos generales de requisitos contractuales y el ingreso al sistema general de riesgos profesionales y al sistema de nómina.\n'
-            'Por favor ingresar la información de acuerdo a la información del cargo y los soportes de la hoja de vida pertinentes y envíelo vía email al '
-            'departamento de gestión humana, adicionalmente como Anexo Copia de cédula de ciudadanía.'
+        self._add_templated_paragraph(
+            document,
+            'reporte_ingreso_intro',
+            default_text='Este reporte será diligenciado una vez se identifique la necesidad de ingreso de un empleado nuevo a la compañía y a su vez el candidato esté listo para la vinculación cumpliendo con todos los requisitos de la compañía, se realiza con el fin de adelantar dichos procesos de vinculación en aspectos generales de requisitos contractuales y el ingreso al sistema general de riesgos profesionales y al sistema de nómina.\nPor favor ingresar la información de acuerdo a la información del cargo y los soportes de la hoja de vida pertinentes y envíelo vía email al departamento de gestión humana, adicionalmente como Anexo Copia de cédula de ciudadanía.',
+            alignment=WD_ALIGN_PARAGRAPH.JUSTIFY,
+            font_name='Gisha',
+            font_size=8,
+            space_before=0,
+            space_after=4
         )
-        intro_text.font.name = 'Gisha'
-        intro_text.font.size = Pt(8)
-        intro_para.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
-        intro_para.space_after = Pt(4)
-        intro_para.space_before = Pt(0)
 
         # Tabla "La vacante responde a" y "En el caso de reemplazo especificar"
         main_table = document.add_table(rows=1, cols=2)
