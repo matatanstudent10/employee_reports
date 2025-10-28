@@ -59,11 +59,11 @@ class EmployeeReportsWizard(models.TransientModel):
     report_ingreso_15 = fields.Boolean(string='15. Entrenamiento', default=False)
 
     # Reportes de Salida (5)
-    report_salida_01 = fields.Boolean(string='1. Reporte Salida 01', default=False)
-    report_salida_02 = fields.Boolean(string='2. Reporte Salida 02', default=False)
-    report_salida_03 = fields.Boolean(string='3. Reporte Salida 03', default=False)
-    report_salida_04 = fields.Boolean(string='4. Reporte Salida 04', default=False)
-    report_salida_05 = fields.Boolean(string='5. Reporte Salida 05', default=False)
+    report_salida_01 = fields.Boolean(string='1. Lista de chequeo retiro', default=False)
+    report_salida_02 = fields.Boolean(string='2. Paz y salvo liquidación', default=False)
+    report_salida_03 = fields.Boolean(string='3. Autorizacion examenes retiro', default=False)
+    report_salida_04 = fields.Boolean(string='4. Retiro caja de compensación familiar', default=False)
+    report_salida_05 = fields.Boolean(string='5. Retiro cesantias desvinculación', default=False)
 
     @api.model
     def default_get(self, fields_list):

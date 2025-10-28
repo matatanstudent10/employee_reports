@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- ================================ -->
+        <!-- AFILIACION A PENSION (AFP)      -->
+        <!-- PLANTILLAS POR SECCIONES       -->
+        <!-- ================================ -->
+
+        <!-- SECCIÓN 1: ENCABEZADO -->
+        <record id="template_pension_encabezado" model="employee.report.template">
+            <field name="name">Afiliación Pensión - Encabezado</field>
+            <field name="code">ingreso_afiliacion_pension_encabezado</field>
+            <field name="report_code">ingreso_afiliacion_pension</field>
+            <field name="content">AFILIACIÓN PENSIÓN</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">14</field>
+        </record>
+
+        <!-- SECCIÓN 2: DESTINATARIO (TODO JUNTO) -->
+        <record id="template_pension_destinatario" model="employee.report.template">
+            <field name="name">Afiliación Pensión - Destinatario</field>
+            <field name="code">ingreso_afiliacion_pension_destinatario</field>
+            <field name="report_code">ingreso_afiliacion_pension</field>
+            <field name="content">Señores
+{empresa_nombre}
+{ciudad_nombre}</field>
+            <field name="bold_words">{empresa_nombre}</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">11</field>
+        </record>
+
+        <!-- SECCIÓN 3: ASUNTO -->
+        <record id="template_pension_asunto" model="employee.report.template">
+            <field name="name">Afiliación Pensión - Asunto</field>
+            <field name="code">ingreso_afiliacion_pension_asunto</field>
+            <field name="report_code">ingreso_afiliacion_pension</field>
+            <field name="content">Asunto: Solicitud afiliación a AFP</field>
+            <field name="bold_words">Asunto:,AFP</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">11</field>
+        </record>
+
+        <!-- SECCIÓN 4: SALUDO INICIAL -->
+        <record id="template_pension_saludo" model="employee.report.template">
+            <field name="name">Afiliación Pensión - Saludo</field>
+            <field name="code">ingreso_afiliacion_pension_saludo</field>
+            <field name="report_code">ingreso_afiliacion_pension</field>
+            <field name="content">Cordial saludo.</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">11</field>
+        </record>
+
+        <!-- SECCIÓN 5: PÁRRAFO PRINCIPAL (CON VARIABLES) -->
+        <record id="template_pension_certificacion" model="employee.report.template">
+            <field name="name">Afiliación Pensión - Certificación</field>
+            <field name="code">ingreso_afiliacion_pension_certificacion</field>
+            <field name="report_code">ingreso_afiliacion_pension</field>
+            <field name="content">Yo {nombre} con cédula de ciudadanía {cedula} certifico que no tengo AFP y deseo afiliarme en la AFP ___________________________________</field>
+            <field name="bold_words">{nombre},{cedula},AFP</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">11</field>
+        </record>
+
+        <!-- SECCIÓN 6: DESPEDIDA -->
+        <record id="template_pension_despedida" model="employee.report.template">
+            <field name="name">Afiliación Pensión - Despedida</field>
+            <field name="code">ingreso_afiliacion_pension_despedida</field>
+            <field name="report_code">ingreso_afiliacion_pension</field>
+            <field name="content">Cordialmente.</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">11</field>
+        </record>
+
+        <!-- SECCIÓN 7: FIRMA (LÍNEA + C.C) -->
+        <record id="template_pension_firma" model="employee.report.template">
+            <field name="name">Afiliación Pensión - Firma</field>
+            <field name="code">ingreso_afiliacion_pension_firma</field>
+            <field name="report_code">ingreso_afiliacion_pension</field>
+            <field name="content">_________________________
+
+C.C</field>
+            <field name="bold_words">C.C</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">11</field>
+        </record>
+
+    </data>
+</odoo>

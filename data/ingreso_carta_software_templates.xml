@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- ================================ -->
+        <!-- CARTA MANEJO SOFTWARE            -->
+        <!-- PLANTILLAS POR SECCIONES        -->
+        <!-- ================================ -->
+
+        <!-- SECCIÓN 1: TÍTULO PRINCIPAL -->
+        <record id="template_software_titulo" model="employee.report.template">
+            <field name="name">Carta Software - Título Principal</field>
+            <field name="code">ingreso_carta_software_titulo</field>
+            <field name="report_code">ingreso_carta_software</field>
+            <field name="content">CONDICIONES DE USO DE LOS COMPUTADORES DE LA EMPRESA</field>
+            <field name="bold_words">CONDICIONES DE USO DE LOS COMPUTADORES DE LA EMPRESA</field>
+            <field name="font_name">Arial</field>
+            <field name="font_size">12</field>
+        </record>
+
+        <!-- SECCIÓN 2: PÁRRAFO SOBRE USO DE EQUIPOS -->
+        <record id="template_software_uso_equipos" model="employee.report.template">
+            <field name="name">Carta Software - Párrafo Uso de Equipos</field>
+            <field name="code">ingreso_carta_software_uso_equipos</field>
+            <field name="report_code">ingreso_carta_software</field>
+            <field name="content">El empleado ha recibido como herramienta de trabajo un equipo de computo el cual contiene un SOFTWARE que pertenece a la empresa y que cumple con las disposiciones de ley. El empleado no esta autorizado para incorporar a los equipos de la empresa, ningun SOFTWARE diferente a los que ya ha incorporado la compania, debidamente autorizados y bajo las normas vigentes.</field>
+            <field name="bold_words">SOFTWARE</field>
+            <field name="font_name">Arial</field>
+            <field name="font_size">11</field>
+        </record>
+
+        <!-- SECCIÓN 3: PÁRRAFO SOBRE INVESTIGACIÓN -->
+        <record id="template_software_investigacion" model="employee.report.template">
+            <field name="name">Carta Software - Párrafo Investigación</field>
+            <field name="code">ingreso_carta_software_investigacion</field>
+            <field name="report_code">ingreso_carta_software</field>
+            <field name="content">Si se presentare una investigacion administrativa a la empresa y se encontrare en dicho equipo irregularidades que conduzcan a que sea la empresa la investigada, esta podra:</field>
+            <field name="font_name">Arial</field>
+            <field name="font_size">11</field>
+        </record>
+
+        <!-- SECCIÓN 4: PUNTO 1 (BULLET) -->
+        <record id="template_software_punto1" model="employee.report.template">
+            <field name="name">Carta Software - Punto 1</field>
+            <field name="code">ingreso_carta_software_punto1</field>
+            <field name="report_code">ingreso_carta_software</field>
+            <field name="content">Repetir contra el empleado todos los costos que tuviere que asumir en virtud del mal manejo dado por el empleado a la herramienta de trabajo.</field>
+            <field name="font_name">Arial</field>
+            <field name="font_size">11</field>
+        </record>
+
+        <!-- SECCIÓN 5: PUNTO 2 (BULLET) -->
+        <record id="template_software_punto2" model="employee.report.template">
+            <field name="name">Carta Software - Punto 2</field>
+            <field name="code">ingreso_carta_software_punto2</field>
+            <field name="report_code">ingreso_carta_software</field>
+            <field name="content">Sera causal de despido que el empleado incorporare SOFTWARE no autorizado en el equipo de la empresa con el cual trabaja.</field>
+            <field name="bold_words">SOFTWARE</field>
+            <field name="font_name">Arial</field>
+            <field name="font_size">11</field>
+        </record>
+
+        <!-- SECCIÓN 6: FECHA DE FIRMA -->
+        <record id="template_software_fecha_firma" model="employee.report.template">
+            <field name="name">Carta Software - Fecha de Firma</field>
+            <field name="code">ingreso_carta_software_fecha_firma</field>
+            <field name="report_code">ingreso_carta_software</field>
+            <field name="content">Firman las partes interesadas a los {fecha_dia} dias del mes de {fecha_mes} de {fecha_anio}</field>
+            <field name="bold_words">{fecha_dia},{fecha_mes},{fecha_anio}</field>
+            <field name="font_name">Arial</field>
+            <field name="font_size">11</field>
+        </record>
+
+        <!-- SECCIÓN 7: FIRMA GERENTE -->
+        <record id="template_software_firma_gerente" model="employee.report.template">
+            <field name="name">Carta Software - Firma Gerente</field>
+            <field name="code">ingreso_carta_software_firma_gerente</field>
+            <field name="report_code">ingreso_carta_software</field>
+            <field name="content">YOJAN MARIA QUINTERO MEJIA
+GERENTE ADMINISTRATIVA</field>
+            <field name="bold_words">YOJAN MARIA QUINTERO MEJIA</field>
+            <field name="font_name">Arial</field>
+            <field name="font_size">11</field>
+        </record>
+
+        <!-- SECCIÓN 8: FIRMA EMPLEADO -->
+        <record id="template_software_firma_empleado" model="employee.report.template">
+            <field name="name">Carta Software - Firma Empleado</field>
+            <field name="code">ingreso_carta_software_firma_empleado</field>
+            <field name="report_code">ingreso_carta_software</field>
+            <field name="content">{nombre_empleado}
+EMPLEADO</field>
+            <field name="bold_words">{nombre_empleado}</field>
+            <field name="font_name">Arial</field>
+            <field name="font_size">11</field>
+        </record>
+
+    </data>
+</odoo>

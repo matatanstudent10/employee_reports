@@ -10,12 +10,29 @@ class ReportTemplate(models.Model):
 
     name = fields.Char('Nombre de la Plantilla', required=True)
     code = fields.Char('Codigo', required=True, help='Codigo unico para identificar el texto en el codigo')
+    report_code = fields.Selection([
+        ('ingreso_lista_chequeo', 'Ingreso - Lista de Chequeo'),
+        ('ingreso_reporte_ingreso', 'Ingreso - Reporte de Ingreso'),
+        ('ingreso_induccion', 'Ingreso - Inducción'),
+        ('ingreso_evaluacion_induccion', 'Ingreso - Evaluación Inducción'),
+        ('ingreso_hoja_vida_corporativa', 'Ingreso - Hoja de Vida Corporativa'),
+        ('ingreso_afiliacion_pension', 'Ingreso - Afiliación Pensión'),
+        ('ingreso_afiliacion_cesantias', 'Ingreso - Afiliación Cesantías'),
+        ('ingreso_contrato_laboral', 'Ingreso - Contrato Laboral'),
+        ('ingreso_cartas_prorroga', 'Ingreso - Cartas Prórroga'),
+        ('ingreso_otrossi_ingreso', 'Ingreso - Otrosí Ingreso'),
+        ('ingreso_carta_software', 'Ingreso - Carta Manejo Software'),
+        ('ingreso_carta_no_constitutivo_salario', 'Ingreso - Carta No Constitutivo Salario'),
+        ('ingreso_carta_reserva_confidencialidad', 'Ingreso - Carta Reserva Confidencialidad'),
+        ('ingreso_otrossi_mantenimiento_vehiculo', 'Ingreso - Otrosí Mantenimiento Vehículo'),
+        ('ingreso_entrenamiento', 'Ingreso - Entrenamiento'),
+        ('salida_lista_chequeo_retiro', 'Salida - Lista Chequeo Retiro'),
+        ('salida_paz_salvo_liquidacion', 'Salida - Paz y Salvo Liquidación'),
+        ('salida_autorizacion_examenes_retiro', 'Salida - Autorización Exámenes Retiro'),
+        ('salida_retiro_caja_compensacion', 'Salida - Retiro Caja Compensación'),
+        ('salida_retiro_cesantias_desvinculacion', 'Salida - Retiro Cesantías Desvinculación'),
+    ], string='Reporte', required=True, help='Reporte al que pertenece esta plantilla')
     content = fields.Text('Contenido', required=True, help='Texto sin formato HTML')
-    report_type = fields.Selection([
-        ('ingreso_09', 'Carta Prorroga'),
-        ('ingreso_11', 'Condiciones Uso Computadores'),
-        ('ingreso_08', 'Contrato Trabajo'),
-    ], string='Tipo de Reporte')
     active = fields.Boolean('Activo', default=True)
 
     # Campos de formato

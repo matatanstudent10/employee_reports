@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- ================================ -->
+        <!-- AFILIACION A CESANTIAS (AFC)    -->
+        <!-- PLANTILLAS POR SECCIONES       -->
+        <!-- ================================ -->
+
+        <!-- SECCIÓN 1: ENCABEZADO -->
+        <record id="template_cesantias_encabezado" model="employee.report.template">
+            <field name="name">Afiliación Cesantías - Encabezado</field>
+            <field name="code">ingreso_afiliacion_cesantias_encabezado</field>
+            <field name="report_code">ingreso_afiliacion_cesantias</field>
+            <field name="content">Solicitud afiliacion AFC</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">12</field>
+        </record>
+
+        <!-- SECCIÓN 2: DESTINATARIO (TODO JUNTO) -->
+        <record id="template_cesantias_destinatario" model="employee.report.template">
+            <field name="name">Afiliación Cesantías - Destinatario</field>
+            <field name="code">ingreso_afiliacion_cesantias_destinatario</field>
+            <field name="report_code">ingreso_afiliacion_cesantias</field>
+            <field name="content">Señores
+{empresa_nombre}
+{ciudad_nombre}</field>
+            <field name="bold_words">{empresa_nombre}</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">12</field>
+        </record>
+
+        <!-- SECCIÓN 3: ASUNTO -->
+        <record id="template_cesantias_asunto" model="employee.report.template">
+            <field name="name">Afiliación Cesantías - Asunto</field>
+            <field name="code">ingreso_afiliacion_cesantias_asunto</field>
+            <field name="report_code">ingreso_afiliacion_cesantias</field>
+            <field name="content">Asunto: Solicitud afiliacion a AFC</field>
+            <field name="bold_words">Asunto:,AFC</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">12</field>
+        </record>
+
+        <!-- SECCIÓN 4: SALUDO INICIAL -->
+        <record id="template_cesantias_saludo" model="employee.report.template">
+            <field name="name">Afiliación Cesantías - Saludo</field>
+            <field name="code">ingreso_afiliacion_cesantias_saludo</field>
+            <field name="report_code">ingreso_afiliacion_cesantias</field>
+            <field name="content">Cordial saludo</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">12</field>
+        </record>
+
+        <!-- SECCIÓN 5: PÁRRAFO PRINCIPAL (CON VARIABLES) -->
+        <record id="template_cesantias_certificacion" model="employee.report.template">
+            <field name="name">Afiliación Cesantías - Certificación</field>
+            <field name="code">ingreso_afiliacion_cesantias_certificacion</field>
+            <field name="report_code">ingreso_afiliacion_cesantias</field>
+            <field name="content">Yo {nombre} con cédula de ciudadanía {cedula} certifico que no tengo AFC y deseo afiliarme en la AFC ___________________________________</field>
+            <field name="bold_words">{nombre},{cedula},AFC</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">12</field>
+        </record>
+
+        <!-- SECCIÓN 6: DESPEDIDA -->
+        <record id="template_cesantias_despedida" model="employee.report.template">
+            <field name="name">Afiliación Cesantías - Despedida</field>
+            <field name="code">ingreso_afiliacion_cesantias_despedida</field>
+            <field name="report_code">ingreso_afiliacion_cesantias</field>
+            <field name="content">Cordial saludo</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">12</field>
+        </record>
+
+        <!-- SECCIÓN 7: FIRMA (LÍNEA + C.C) -->
+        <record id="template_cesantias_firma" model="employee.report.template">
+            <field name="name">Afiliación Cesantías - Firma</field>
+            <field name="code">ingreso_afiliacion_cesantias_firma</field>
+            <field name="report_code">ingreso_afiliacion_cesantias</field>
+            <field name="content">____________________________________________
+
+C.C</field>
+            <field name="bold_words">C.C</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">12</field>
+        </record>
+
+    </data>
+</odoo>

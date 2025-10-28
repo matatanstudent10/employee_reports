@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- INDUCCIÓN CORPORATIVA - PLANTILLAS -->
+
+        <record id="template_induccion_titulo" model="employee.report.template">
+            <field name="name">Inducción - Título Principal</field>
+            <field name="code">ingreso_induccion_titulo</field>
+            <field name="report_code">ingreso_induccion</field>
+            <field name="content">INDUCCIÓN CORPORATIVA</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">14</field>
+        </record>
+
+        <record id="template_induccion_induccion_checkbox" model="employee.report.template">
+            <field name="name">Inducción - Checkbox Inducción Reinducción</field>
+            <field name="code">ingreso_induccion_checkbox</field>
+            <field name="report_code">ingreso_induccion</field>
+            <field name="content">INDUCCIÓN: ____                    REINDUCCIÓN: ____</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">9</field>
+        </record>
+
+        <record id="template_induccion_nota_operarios" model="employee.report.template">
+            <field name="name">Inducción - Nota Operarios</field>
+            <field name="code">ingreso_induccion_nota_operarios</field>
+            <field name="report_code">ingreso_induccion</field>
+            <field name="content">* Los puntos 8.0, 9.0, 10 y 11 aplican solo para operarios de producción y el punto 12 aplica solo para operarios de producción que vayan a laborar en planta 4.</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">7</field>
+        </record>
+
+        <record id="template_induccion_confirmacion" model="employee.report.template">
+            <field name="name">Inducción - Confirmación</field>
+            <field name="code">ingreso_induccion_confirmacion</field>
+            <field name="report_code">ingreso_induccion</field>
+            <field name="content">Confirmo que los ítems señalados con ☑ fueron recibidos y comprendidos en su totalidad</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">8</field>
+        </record>
+
+        <record id="template_induccion_firma_empleado" model="employee.report.template">
+            <field name="name">Inducción - Firma Empleado</field>
+            <field name="code">ingreso_induccion_firma_empleado</field>
+            <field name="report_code">ingreso_induccion</field>
+            <field name="content">FIRMA EMPLEADO: ____________________________</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">9</field>
+        </record>
+
+        <record id="template_induccion_firma_responsable" model="employee.report.template">
+            <field name="name">Inducción - Firma Responsable</field>
+            <field name="code">ingreso_induccion_firma_responsable</field>
+            <field name="report_code">ingreso_induccion</field>
+            <field name="content">FIRMA RESPONSABLE INDUCCIÓN: ____________________________</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">9</field>
+        </record>
+
+    </data>
+</odoo>

@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- LISTA DE CHEQUEO - PLANTILLAS -->
+
+        <record id="template_lista_chequeo_encabezado" model="employee.report.template">
+            <field name="name">Lista Chequeo - Encabezado</field>
+            <field name="code">ingreso_lista_chequeo_encabezado</field>
+            <field name="report_code">ingreso_lista_chequeo</field>
+            <field name="content">LISTA DE CHEQUEO
+HOJA DE VIDA</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">14</field>
+        </record>
+
+        <record id="template_lista_chequeo_codigo" model="employee.report.template">
+            <field name="name">Lista Chequeo - Código y Fecha</field>
+            <field name="code">ingreso_lista_chequeo_codigo</field>
+            <field name="report_code">ingreso_lista_chequeo</field>
+            <field name="content">Código: FGH-13
+Fecha de vigencia:
+04/08/2025</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">8</field>
+        </record>
+
+        <record id="template_lista_chequeo_titulo_info_empleado" model="employee.report.template">
+            <field name="name">Lista Chequeo - Título Información Empleado</field>
+            <field name="code">ingreso_lista_chequeo_titulo_info_empleado</field>
+            <field name="report_code">ingreso_lista_chequeo</field>
+            <field name="content">INFORMACIÓN DEL EMPLEADO</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">10</field>
+        </record>
+
+        <record id="template_lista_chequeo_titulo_documentos" model="employee.report.template">
+            <field name="name">Lista Chequeo - Título Documentos</field>
+            <field name="code">ingreso_lista_chequeo_titulo_documentos</field>
+            <field name="report_code">ingreso_lista_chequeo</field>
+            <field name="content">DOCUMENTOS ENTREGADOS</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">10</field>
+        </record>
+
+        <record id="template_lista_chequeo_titulo_beneficios" model="employee.report.template">
+            <field name="name">Lista Chequeo - Título Beneficios</field>
+            <field name="code">ingreso_lista_chequeo_titulo_beneficios</field>
+            <field name="report_code">ingreso_lista_chequeo</field>
+            <field name="content">BENEFICIOS SOCIALES INFORMADOS</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">10</field>
+        </record>
+
+        <record id="template_lista_chequeo_titulo_finalizacion" model="employee.report.template">
+            <field name="name">Lista Chequeo - Título Finalización</field>
+            <field name="code">ingreso_lista_chequeo_titulo_finalizacion</field>
+            <field name="report_code">ingreso_lista_chequeo</field>
+            <field name="content">INFORMACIÓN DE FINALIZACIÓN</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">10</field>
+        </record>
+
+        <record id="template_lista_chequeo_firma_empleado" model="employee.report.template">
+            <field name="name">Lista Chequeo - Firma Empleado</field>
+            <field name="code">ingreso_lista_chequeo_firma_empleado</field>
+            <field name="report_code">ingreso_lista_chequeo</field>
+            <field name="content">FIRMA DEL EMPLEADO
+
+_______________________________
+{nombre_empleado}
+C.C: {cedula}</field>
+            <field name="bold_words">{nombre_empleado},{cedula}</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">9</field>
+        </record>
+
+        <record id="template_lista_chequeo_firma_rh" model="employee.report.template">
+            <field name="name">Lista Chequeo - Firma RH</field>
+            <field name="code">ingreso_lista_chequeo_firma_rh</field>
+            <field name="report_code">ingreso_lista_chequeo</field>
+            <field name="content">FIRMA DEL ÁREA DE RECURSOS HUMANOS
+
+_______________________________
+Responsable RH</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">9</field>
+        </record>
+
+        <record id="template_lista_chequeo_nota_final" model="employee.report.template">
+            <field name="name">Lista Chequeo - Nota Final</field>
+            <field name="code">ingreso_lista_chequeo_nota_final</field>
+            <field name="report_code">ingreso_lista_chequeo</field>
+            <field name="content">NOTA: Este documento certifica que el empleado ha recibido y entendido toda la información sobre políticas, procedimientos y beneficios de la empresa.</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">9</field>
+        </record>
+
+    </data>
+</odoo>

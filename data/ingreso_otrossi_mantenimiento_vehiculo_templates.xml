@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- OTROSÍ MANTENIMIENTO VEHÍCULO - PLANTILLAS -->
+
+        <record id="template_otrossi_vehiculos_titulo" model="employee.report.template">
+            <field name="name">Otrosí Vehículos - Título</field>
+            <field name="code">ingreso_otrossi_vehiculos_titulo</field>
+            <field name="report_code">ingreso_otrossi_mantenimiento_vehiculo</field>
+            <field name="content">OTROSÍ AL CONTRATO DE TRABAJO CELEBRADO ENTRE {company_name}
+Y {employee_name}</field>
+            <field name="bold_words">{company_name},{employee_name}</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">11</field>
+        </record>
+
+        <record id="template_otrossi_vehiculos_intro" model="employee.report.template">
+            <field name="name">Otrosí Vehículos - Párrafo Introductorio</field>
+            <field name="code">ingreso_otrossi_vehiculos_intro</field>
+            <field name="report_code">ingreso_otrossi_mantenimiento_vehiculo</field>
+            <field name="content">Las partes, por un lado la sociedad {company_name}, identificada con el N.I.T. {company_vat}, con domicilio principal en la ciudad de Medellín, Antioquia. Persona jurídica representada legalmente por la señora YOJAN MARIA QUINTERO MEJIA, identificada con la cédula de ciudadanía No. 43.161.260, quien para los efectos del contrato laboral y las presentes cláusulas se denominará EL EMPLEADOR y {employee_name}, identificado(a) con la cédula de ciudadanía No. {employee_id} quien se desempeña en el cargo de {job_title} o labores propias del contrato principal y de las presentes cláusulas se denominará EL TRABAJADOR, hemos decidido de libre y mutuo acuerdo, modificar el contrato de trabajo suscrito entre las partes, como a continuación se expresa, previo las siguientes</field>
+            <field name="bold_words">{company_name},YOJAN MARIA QUINTERO MEJIA,EL EMPLEADOR,EL TRABAJADOR</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">11</field>
+        </record>
+
+        <record id="template_otrossi_vehiculos_acuerdo" model="employee.report.template">
+            <field name="name">Otrosí Vehículos - Acuerdo</field>
+            <field name="code">ingreso_otrossi_vehiculos_acuerdo</field>
+            <field name="report_code">ingreso_otrossi_mantenimiento_vehiculo</field>
+            <field name="content">ACUERDO</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">11</field>
+        </record>
+
+        <record id="template_otrossi_vehiculos_punto1" model="employee.report.template">
+            <field name="name">Otrosí Vehículos - Punto 1</field>
+            <field name="code">ingreso_otrossi_vehiculos_punto1</field>
+            <field name="report_code">ingreso_otrossi_mantenimiento_vehiculo</field>
+            <field name="content">El empleador pagará al empleado, los siguientes porcentajes de dinero, a título de auxilio de mantenimiento de vehículo, en razón a los costos de rodamiento que debe asumir el trabajador para el cabal desempeño de su cargo:</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">11</field>
+        </record>
+
+        <record id="template_otrossi_vehiculos_punto2" model="employee.report.template">
+            <field name="name">Otrosí Vehículos - Punto 2</field>
+            <field name="code">ingreso_otrossi_vehiculos_punto2</field>
+            <field name="report_code">ingreso_otrossi_mantenimiento_vehiculo</field>
+            <field name="content">Para realizar el cálculo se tiene en cuenta el número de visitas realizadas y registradas en el mes y se divide por el número de días hábiles del mes, y se obtiene el promedio que ubica en los rangos que se encuentran en la columna de "Promedio de visitas mes".</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">11</field>
+        </record>
+
+        <record id="template_otrossi_vehiculos_ejemplo" model="employee.report.template">
+            <field name="name">Otrosí Vehículos - Ejemplo</field>
+            <field name="code">ingreso_otrossi_vehiculos_ejemplo</field>
+            <field name="report_code">ingreso_otrossi_mantenimiento_vehiculo</field>
+            <field name="content">Ejemplo:</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">11</field>
+        </record>
+
+        <record id="template_otrossi_vehiculos_punto3" model="employee.report.template">
+            <field name="name">Otrosí Vehículos - Punto 3</field>
+            <field name="code">ingreso_otrossi_vehiculos_punto3</field>
+            <field name="report_code">ingreso_otrossi_mantenimiento_vehiculo</field>
+            <field name="content">Las partes dejan constancia que, por expreso acuerdo de éstas, el auxilio de movilidad antes mencionado es de naturaleza salarial, en los términos del artículo 128 del Código Sustantivo del Trabajo, y del Acuerdo 1035 de 2015 de la UGPP, pues procura darle al trabajador un soporte para el cabal desarrollo de sus funciones laborales al facilitarle sus desplazamientos, pues no incrementa su patrimonio. En este orden de ideas, no hará parte de la base de aportes de salud ni de la base de aportes parafiscales (Sena, ICBF, cajas de compensación familiar), ni será tenido en cuenta, para la liquidación de vacaciones, prestaciones sociales y/o recargos por trabajo suplementario o dominical.</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">11</field>
+        </record>
+
+        <record id="template_otrossi_vehiculos_punto4" model="employee.report.template">
+            <field name="name">Otrosí Vehículos - Punto 4</field>
+            <field name="code">ingreso_otrossi_vehiculos_punto4</field>
+            <field name="report_code">ingreso_otrossi_mantenimiento_vehiculo</field>
+            <field name="content">Estos pagos se causarán mes vencido, es decir, que el 15 de cada mes se pagará el valor correspondiente al mes inmediatamente anterior.</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">11</field>
+        </record>
+
+        <record id="template_otrossi_vehiculos_punto5" model="employee.report.template">
+            <field name="name">Otrosí Vehículos - Punto 5</field>
+            <field name="code">ingreso_otrossi_vehiculos_punto5</field>
+            <field name="report_code">ingreso_otrossi_mantenimiento_vehiculo</field>
+            <field name="content">Este nuevo esquema comienza a regir a partir del primero (1) de febrero de 2024.</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">11</field>
+        </record>
+
+        <record id="template_otrossi_vehiculos_punto6" model="employee.report.template">
+            <field name="name">Otrosí Vehículos - Punto 6</field>
+            <field name="code">ingreso_otrossi_vehiculos_punto6</field>
+            <field name="report_code">ingreso_otrossi_mantenimiento_vehiculo</field>
+            <field name="content">El presente otrosí hace parte íntegra del contrato de trabajo suscrito entre el Empleador y el Empleado, y se entiende que conforma el resto del clausulado del referido contrato.</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">11</field>
+        </record>
+
+        <record id="template_otrossi_vehiculos_firma" model="employee.report.template">
+            <field name="name">Otrosí Vehículos - Firma</field>
+            <field name="code">ingreso_otrossi_vehiculos_firma</field>
+            <field name="report_code">ingreso_otrossi_mantenimiento_vehiculo</field>
+            <field name="content">Se firma en la ciudad de Medellín, a los 01 días del mes de SEPTIEMBRE de 2025.</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">11</field>
+        </record>
+
+    </data>
+</odoo>

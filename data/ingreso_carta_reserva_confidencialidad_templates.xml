@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- ================================ -->
+        <!-- CARTA RESERVA CONFIDENCIALIDAD   -->
+        <!-- PLANTILLAS POR SECCIONES        -->
+        <!-- ================================ -->
+
+        <!-- SECCIÓN 1: TÍTULOS PRINCIPALES -->
+        <record id="template_confidencialidad_titulo1" model="employee.report.template">
+            <field name="name">Confidencialidad - Título 1</field>
+            <field name="code">ingreso_carta_reserva_confidencialidad_titulo1</field>
+            <field name="report_code">ingreso_carta_reserva_confidencialidad</field>
+            <field name="content">CIRCULAR GENERAL</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">9</field>
+        </record>
+
+        <record id="template_confidencialidad_titulo2" model="employee.report.template">
+            <field name="name">Confidencialidad - Título 2</field>
+            <field name="code">ingreso_carta_reserva_confidencialidad_titulo2</field>
+            <field name="report_code">ingreso_carta_reserva_confidencialidad</field>
+            <field name="content">RESERVA DE INFORMACIÓN Y/O CONFIDENCIALIDAD</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">9</field>
+        </record>
+
+        <!-- SECCIÓN 2: PÁRRAFO 1 -->
+        <record id="template_confidencialidad_parrafo1" model="employee.report.template">
+            <field name="name">Confidencialidad - Párrafo 1</field>
+            <field name="code">ingreso_carta_reserva_confidencialidad_parrafo1</field>
+            <field name="report_code">ingreso_carta_reserva_confidencialidad</field>
+            <field name="content">Uno de los asuntos que más preocupan a las empresas hoy día es el tema de la confidencialidad de la información y en nuestro caso, que no es la excepción. En las empresas como la nuestra, la información supremamente delicada que en manos de nuestros competidores o personas inescrupulosas podrían llegar a causar mucho daño. Es por lo anterior que acudimos a todos nuestros empleados para que estén relacionados con actividades que ameriten reserva y confidencialidad para que sean cautos en el manejo de la información que tienen de la empresa.</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">9</field>
+        </record>
+
+        <!-- SECCIÓN 3: PÁRRAFO 2 -->
+        <record id="template_confidencialidad_parrafo2" model="employee.report.template">
+            <field name="name">Confidencialidad - Párrafo 2</field>
+            <field name="code">ingreso_carta_reserva_confidencialidad_parrafo2</field>
+            <field name="report_code">ingreso_carta_reserva_confidencialidad</field>
+            <field name="content">Téngase en cuenta que revelar asuntos de naturaleza confidencial, puede generar daños a la organización, tal es el caso de dar a conocer descuentos que se ofrecen o no a clientes, proveedores, procesos que manejamos, técnicas que utilizamos, productos que proyectamos producir y mercadear, avances tecnológicos que hemos logrado y algunos aspectos de relevancia como:</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">9</field>
+        </record>
+
+        <!-- SECCIÓN 4: LISTA DE ITEMS -->
+        <record id="template_confidencialidad_lista" model="employee.report.template">
+            <field name="name">Confidencialidad - Lista de Items</field>
+            <field name="code">ingreso_carta_reserva_confidencialidad_lista</field>
+            <field name="report_code">ingreso_carta_reserva_confidencialidad</field>
+            <field name="content">Materias primas, proveedores, marcas, referencias, códigos y formulaciones
+Información sobre clientes
+Información de proyectos y nuevos contactos
+Maquinaria y equipos
+Información de tipo administrativo y contable, entre otros.</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">9</field>
+        </record>
+
+        <!-- SECCIÓN 5: PÁRRAFO 3 - LEALTAD -->
+        <record id="template_confidencialidad_parrafo3" model="employee.report.template">
+            <field name="name">Confidencialidad - Párrafo 3 Lealtad</field>
+            <field name="code">ingreso_carta_reserva_confidencialidad_parrafo3</field>
+            <field name="report_code">ingreso_carta_reserva_confidencialidad</field>
+            <field name="content">La LEALTAD hace parte de nuestros principios rectores y cualquier violación de este principio puede llegar a generar inconsistencias en el contrato de trabajo como también hasta convertirse en justa causa para dar por terminada la relación laboral.</field>
+            <field name="bold_words">LEALTAD</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">9</field>
+        </record>
+
+        <!-- SECCIÓN 6: PÁRRAFO 4 -->
+        <record id="template_confidencialidad_parrafo4" model="employee.report.template">
+            <field name="name">Confidencialidad - Párrafo 4</field>
+            <field name="code">ingreso_carta_reserva_confidencialidad_parrafo4</field>
+            <field name="report_code">ingreso_carta_reserva_confidencialidad</field>
+            <field name="content">Así mismo, les recordamos que aunque no se tenga establecida una cláusula específica al respecto, en el contrato de trabajo, el Reglamento Interno de Trabajo sustantivo del trabajo, si se tiene estipulado el ítem de confidencialidad como una responsabilidad y/o obligación especial del trabajador, así:</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">9</field>
+        </record>
+
+        <!-- SECCIÓN 7: PÁRRAFO 5 - CÓDIGO SUSTANTIVO -->
+        <record id="template_confidencialidad_parrafo5" model="employee.report.template">
+            <field name="name">Confidencialidad - Párrafo 5</field>
+            <field name="code">ingreso_carta_reserva_confidencialidad_parrafo5</field>
+            <field name="report_code">ingreso_carta_reserva_confidencialidad</field>
+            <field name="content">El código sustantivo de trabajo establece como justa causa para dar por terminado el contrato de trabajo:</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">9</field>
+        </record>
+
+        <!-- SECCIÓN 8: CITA EN NEGRITA -->
+        <record id="template_confidencialidad_cita" model="employee.report.template">
+            <field name="name">Confidencialidad - Cita Negrita</field>
+            <field name="code">ingreso_carta_reserva_confidencialidad_cita</field>
+            <field name="report_code">ingreso_carta_reserva_confidencialidad</field>
+            <field name="content">"El que el trabajador revele los secretos técnicos o comerciales o dé a conocer asuntos de carácter reservado con perjuicio de la empresa"</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">9</field>
+        </record>
+
+        <!-- SECCIÓN 9: PÁRRAFO 6 -->
+        <record id="template_confidencialidad_parrafo6" model="employee.report.template">
+            <field name="name">Confidencialidad - Párrafo 6</field>
+            <field name="code">ingreso_carta_reserva_confidencialidad_parrafo6</field>
+            <field name="report_code">ingreso_carta_reserva_confidencialidad</field>
+            <field name="content">Es del caso anotar que seremos muy celosos en la protección de nuestros asuntos reservados y no nos limitaremos a tomar medidas disciplinarias contra aquellos empleados que sean infidentes, sino que, de ser el caso, formularemos las acciones judiciales pertinentes, ya sean laborales, civiles o penales contra el empleado o ex empleado, o la empresa que se beneficie de dicha divulgación de información.</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">9</field>
+        </record>
+
+        <!-- SECCIÓN 10: PÁRRAFO 7 - RETIRO DE INFORMACIÓN -->
+        <record id="template_confidencialidad_parrafo7" model="employee.report.template">
+            <field name="name">Confidencialidad - Párrafo 7</field>
+            <field name="code">ingreso_carta_reserva_confidencialidad_parrafo7</field>
+            <field name="report_code">ingreso_carta_reserva_confidencialidad</field>
+            <field name="content">Igualmente, al terminar la relación laboral, Usted debe retirar de su PC todos los asuntos que sean de naturaleza reservada, tales como listas de clientes, listas de precios, descuentos permitidos, etc.</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">9</field>
+        </record>
+
+        <!-- SECCIÓN 11: PÁRRAFO FINAL -->
+        <record id="template_confidencialidad_parrafo_final" model="employee.report.template">
+            <field name="name">Confidencialidad - Párrafo Final</field>
+            <field name="code">ingreso_carta_reserva_confidencialidad_parrafo_final</field>
+            <field name="report_code">ingreso_carta_reserva_confidencialidad</field>
+            <field name="content">Esperamos contar con la colaboración y apoyo de todos ustedes en este tipo de situaciones.</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">9</field>
+        </record>
+
+        <!-- SECCIÓN 12: FIRMA GERENTE -->
+        <record id="template_confidencialidad_firma_gerente" model="employee.report.template">
+            <field name="name">Confidencialidad - Firma Gerente</field>
+            <field name="code">ingreso_carta_reserva_confidencialidad_firma_gerente</field>
+            <field name="report_code">ingreso_carta_reserva_confidencialidad</field>
+            <field name="content">YOJAN MARIA QUINTERO MEJIA
+Gerente Administrativa</field>
+            <field name="bold_words">YOJAN MARIA QUINTERO MEJIA</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">9</field>
+        </record>
+
+        <!-- SECCIÓN 13: FIRMA EMPLEADO -->
+        <record id="template_confidencialidad_firma_empleado" model="employee.report.template">
+            <field name="name">Confidencialidad - Firma Empleado</field>
+            <field name="code">ingreso_carta_reserva_confidencialidad_firma_empleado</field>
+            <field name="report_code">ingreso_carta_reserva_confidencialidad</field>
+            <field name="content">{nombre_empleado}
+Empleado</field>
+            <field name="bold_words">{nombre_empleado}</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">9</field>
+        </record>
+
+    </data>
+</odoo>

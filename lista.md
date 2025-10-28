@@ -13,5 +13,5 @@ Documentos de ingreso:
 12. Carta No constitutivo de salario✅
 13. Carta de reserva y confidencialidad✅
 13. Cartas de prorroga ✅
-14. Otrosí Mantenimiento de vehículo
-15. Entrenamiento
+14. Otrosí Mantenimiento de vehículo ✅
+15. Entrenamiento✅

@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- OTROSÍ INGRESO - PLANTILLAS -->
+
+        <record id="template_otrosi_ingreso_titulo" model="employee.report.template">
+            <field name="name">Otrosí Ingreso - Título Principal</field>
+            <field name="code">ingreso_otrosi_ingreso_titulo</field>
+            <field name="report_code">ingreso_otrossi_ingreso</field>
+            <field name="content">OTROSÍ # 01 AL CONTRATO DE TRABAJO SUSCRITO ENTRE EMPAQUETADURAS Y EMPAQUES S.A Y
+{employee_name}</field>
+            <field name="bold_words">{employee_name}</field>
+            <field name="font_name">Calibri</field>
+            <field name="font_size">11</field>
+        </record>
+
+        <record id="template_otrosi_ingreso_intro" model="employee.report.template">
+            <field name="name">Otrosí Ingreso - Párrafo Introductorio</field>
+            <field name="code">ingreso_otrosi_ingreso_intro</field>
+            <field name="report_code">ingreso_otrossi_ingreso</field>
+            <field name="content">Entre los suscritos, YOJAN MARIA QUINTERO MEJÍA, mayor de edad, identificada con la cédula de ciudadanía No. 43.161.260, actuando en nombre y representación de EMPAQUETADURAS Y EMPAQUES S.A, con domicilio principal en la ciudad de Medellín, quien para los efectos del presente contrato se denominará EL EMPLEADOR, y {employee_name} mayor de edad, identificado con la cédula de ciudadanía {employee_id} quien obra en nombre propio, con domicilio en la ciudad de Medellín y quien para los efectos del presente contrato se denominará EL EMPLEADO, hemos acordado modificar el contrato de trabajo suscrito entre las partes, así:</field>
+            <field name="bold_words">YOJAN MARIA QUINTERO MEJÍA,EL EMPLEADOR,{employee_name},EL EMPLEADO</field>
+            <field name="font_name">Calibri</field>
+            <field name="font_size">11</field>
+        </record>
+
+        <record id="template_otrosi_ingreso_funciones" model="employee.report.template">
+            <field name="name">Otrosí Ingreso - Párrafo Funciones</field>
+            <field name="code">ingreso_otrosi_ingreso_funciones</field>
+            <field name="report_code">ingreso_otrossi_ingreso</field>
+            <field name="content">A partir de la fecha en la cual se firma el presente documento EL EMPLEADO desempeñará el cargo y las funciones de AUXILIAR DE ALMACÉN conformidad con el reglamento de trabajo, órdenes e instrucciones de "EL EMPLEADOR" y a observar en su desempeño todo el cuidado y diligencias necesarios, desde lo anterior usted tendrá las siguientes funciones y responsabilidades:</field>
+            <field name="bold_words">EL EMPLEADO,AUXILIAR DE ALMACÉN,EL EMPLEADOR</field>
+            <field name="font_name">Calibri</field>
+            <field name="font_size">11</field>
+        </record>
+
+        <record id="template_otrosi_ingreso_responsabilidades_seg_titulo_1" model="employee.report.template">
+            <field name="name">Otrosí Ingreso - Responsabilidades Seguridad Título 1</field>
+            <field name="code">ingreso_otrosi_ingreso_responsabilidades_seg_titulo_1</field>
+            <field name="report_code">ingreso_otrossi_ingreso</field>
+            <field name="content">8- RESPONSABILIDADES FRENTE A SEGURIDAD, SALUD EN EL TRABAJO, AMBIENTE Y PESV</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">11</field>
+        </record>
+
+        <record id="template_otrosi_ingreso_responsabilidades_calidad_titulo" model="employee.report.template">
+            <field name="name">Otrosí Ingreso - Responsabilidades Calidad Título</field>
+            <field name="code">ingreso_otrosi_ingreso_responsabilidades_calidad_titulo</field>
+            <field name="report_code">ingreso_otrossi_ingreso</field>
+            <field name="content">9- RESPONSABILIDADES FRENTE A CALIDAD</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">11</field>
+        </record>
+
+        <record id="template_otrosi_ingreso_condiciones_titulo" model="employee.report.template">
+            <field name="name">Otrosí Ingreso - Condiciones del Sitio de Trabajo</field>
+            <field name="code">ingreso_otrosi_ingreso_condiciones_titulo</field>
+            <field name="report_code">ingreso_otrossi_ingreso</field>
+            <field name="content">Condiciones del Sitio de Trabajo (Seguridad y Salud en el Trabajo)</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">11</field>
+        </record>
+
+        <record id="template_otrosi_ingreso_resultados_titulo" model="employee.report.template">
+            <field name="name">Otrosí Ingreso - Resultados Esperados</field>
+            <field name="code">ingreso_otrosi_ingreso_resultados_titulo</field>
+            <field name="report_code">ingreso_otrossi_ingreso</field>
+            <field name="content">10. Resultados Esperados del Cargo:</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">11</field>
+        </record>
+
+        <record id="template_otrosi_ingreso_decisiones_titulo" model="employee.report.template">
+            <field name="name">Otrosí Ingreso - Principales Decisiones</field>
+            <field name="code">ingreso_otrosi_ingreso_decisiones_titulo</field>
+            <field name="report_code">ingreso_otrossi_ingreso</field>
+            <field name="content">11. Principales decisiones</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">11</field>
+        </record>
+
+        <record id="template_otrosi_ingreso_observaciones_titulo" model="employee.report.template">
+            <field name="name">Otrosí Ingreso - Observaciones Sistema Información</field>
+            <field name="code">ingreso_otrosi_ingreso_observaciones_titulo</field>
+            <field name="report_code">ingreso_otrossi_ingreso</field>
+            <field name="content">12. Observaciones generales del sistema de información</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">11</field>
+        </record>
+
+        <record id="template_otrosi_ingreso_sarlaft_titulo" model="employee.report.template">
+            <field name="name">Otrosí Ingreso - Responsabilidades SARLAFT</field>
+            <field name="code">ingreso_otrosi_ingreso_sarlaft_titulo</field>
+            <field name="report_code">ingreso_otrossi_ingreso</field>
+            <field name="content">13. Responsabilidades frente a SAGRILAFT</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">11</field>
+        </record>
+
+        <record id="template_otrosi_ingreso_cierre" model="employee.report.template">
+            <field name="name">Otrosí Ingreso - Párrafo Cierre</field>
+            <field name="code">ingreso_otrosi_ingreso_cierre</field>
+            <field name="report_code">ingreso_otrossi_ingreso</field>
+            <field name="content">Lo anterior sin que se modifiquen los demás términos y condiciones pactadas y vigentes en el contrato de trabajo.</field>
+            <field name="font_name">Calibri</field>
+            <field name="font_size">11</field>
+        </record>
+
+        <record id="template_otrosi_ingreso_fecha" model="employee.report.template">
+            <field name="name">Otrosí Ingreso - Fecha y Firma</field>
+            <field name="code">ingreso_otrosi_ingreso_fecha</field>
+            <field name="report_code">ingreso_otrossi_ingreso</field>
+            <field name="content">En constancia de lo anterior y señal de aceptación, se firma en la ciudad de Medellín a los diecisiete (17) días del mes de marzo de 2025, en dos (2) ejemplares del mismo tenor.</field>
+            <field name="font_name">Calibri</field>
+            <field name="font_size">11</field>
+        </record>
+
+    </data>
+</odoo>

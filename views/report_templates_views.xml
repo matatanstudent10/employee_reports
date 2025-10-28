@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <!-- Vista Tree -->
+
+
+
+
+   <!-- Vista Tree -->
     <record id="view_report_template_tree" model="ir.ui.view">
         <field name="name">employee.report.template.tree</field>
         <field name="model">employee.report.template</field>
@@ -8,9 +12,37 @@
             <tree>
                 <field name="name"/>
                 <field name="code"/>
-                <field name="report_type"/>
+                <field name="report_code"/>
+                <field name="font_name"/>
+                <field name="font_size"/>
                 <field name="active"/>
             </tree>
+        </field>
+    </record>
+
+    <!-- Vista Search con Filtros y Agrupaciones -->
+    <record id="view_report_template_search" model="ir.ui.view">
+        <field name="name">employee.report.template.search</field>
+        <field name="model">employee.report.template</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="report_code"/>
+
+                <separator/>
+
+                <!-- Filtros por estado -->
+                <filter name="filter_active" string="Activas" domain="[('active', '=', True)]"/>
+                <filter name="filter_inactive" string="Inactivas" domain="[('active', '=', False)]"/>
+
+                <separator/>
+
+                <!-- Agrupaciones -->
+                <filter name="group_by_report_code" string="Por Reporte" context="{'group_by': 'report_code'}"/>
+                <filter name="group_by_font_name" string="Por Fuente" context="{'group_by': 'font_name'}"/>
+                <filter name="group_by_font_size" string="Por Tamaño" context="{'group_by': 'font_size'}"/>
+            </search>
         </field>
     </record>
 
@@ -27,7 +59,7 @@
                             <field name="code"/>
                         </group>
                         <group>
-                            <field name="report_type"/>
+                            <field name="report_code"/>
                             <field name="active"/>
                         </group>
                     </group>
@@ -54,6 +86,7 @@
         <field name="res_model">employee.report.template</field>
         <field name="view_mode">tree,form</field>
         <field name="domain">[('active', '=', True)]</field>
+        <field name="context">{'group_by': 'report_code', 'search_default_filter_active': 1}</field>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">
                 Crea tu primera plantilla de texto

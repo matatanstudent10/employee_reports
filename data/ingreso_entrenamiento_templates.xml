@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- ENTRENAMIENTO - PLANTILLAS -->
+
+        <record id="template_entrenamiento_titulo" model="employee.report.template">
+            <field name="name">Entrenamiento - Título</field>
+            <field name="code">ingreso_entrenamiento_titulo</field>
+            <field name="report_code">ingreso_entrenamiento</field>
+            <field name="content">PLAN DE ENTRENAMIENTO Y CAPACITACIÓN</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">14</field>
+        </record>
+
+        <record id="template_entrenamiento_encabezado" model="employee.report.template">
+            <field name="name">Entrenamiento - Encabezado Código</field>
+            <field name="code">ingreso_entrenamiento_encabezado</field>
+            <field name="report_code">ingreso_entrenamiento</field>
+            <field name="content">Código: FGH-15
+Versión: 01
+Fecha de vigencia: 04/08/2025</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">8</field>
+        </record>
+
+        <record id="template_entrenamiento_objetivo" model="employee.report.template">
+            <field name="name">Entrenamiento - Objetivo</field>
+            <field name="code">ingreso_entrenamiento_objetivo</field>
+            <field name="report_code">ingreso_entrenamiento</field>
+            <field name="content">OBJETIVO</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">11</field>
+        </record>
+
+        <record id="template_entrenamiento_plan" model="employee.report.template">
+            <field name="name">Entrenamiento - Plan de Entrenamiento</field>
+            <field name="code">ingreso_entrenamiento_plan</field>
+            <field name="report_code">ingreso_entrenamiento</field>
+            <field name="content">PLAN DE ENTRENAMIENTO</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">11</field>
+        </record>
+
+        <record id="template_entrenamiento_modulos" model="employee.report.template">
+            <field name="name">Entrenamiento - Módulos</field>
+            <field name="code">ingreso_entrenamiento_modulos</field>
+            <field name="report_code">ingreso_entrenamiento</field>
+            <field name="content">MÓDULOS DE CAPACITACIÓN</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">11</field>
+        </record>
+
+        <record id="template_entrenamiento_evaluacion" model="employee.report.template">
+            <field name="name">Entrenamiento - Evaluación</field>
+            <field name="code">ingreso_entrenamiento_evaluacion</field>
+            <field name="report_code">ingreso_entrenamiento</field>
+            <field name="content">EVALUACIÓN DE COMPETENCIAS</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">11</field>
+        </record>
+
+        <record id="template_entrenamiento_responsables" model="employee.report.template">
+            <field name="name">Entrenamiento - Responsables</field>
+            <field name="code">ingreso_entrenamiento_responsables</field>
+            <field name="report_code">ingreso_entrenamiento</field>
+            <field name="content">RESPONSABLES DEL ENTRENAMIENTO</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">11</field>
+        </record>
+
+        <record id="template_entrenamiento_firma_empleado" model="employee.report.template">
+            <field name="name">Entrenamiento - Firma Empleado</field>
+            <field name="code">ingreso_entrenamiento_firma_empleado</field>
+            <field name="report_code">ingreso_entrenamiento</field>
+            <field name="content">FIRMA EMPLEADO
+
+_______________________________
+{employee_name}
+Fecha: ________________</field>
+            <field name="bold_words">{employee_name}</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">9</field>
+        </record>
+
+        <record id="template_entrenamiento_firma_responsable" model="employee.report.template">
+            <field name="name">Entrenamiento - Firma Responsable</field>
+            <field name="code">ingreso_entrenamiento_firma_responsable</field>
+            <field name="report_code">ingreso_entrenamiento</field>
+            <field name="content">FIRMA RESPONSABLE ENTRENAMIENTO
+
+_______________________________
+Responsable
+Fecha: ________________</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">9</field>
+        </record>
+
+    </data>
+</odoo>

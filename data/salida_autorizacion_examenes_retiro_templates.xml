@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- AUTORIZACIÓN EXÁMENES RETIRO - PLANTILLAS -->
+
+        <record id="template_salida_examenes_titulo" model="employee.report.template">
+            <field name="name">Salida Exámenes - Título</field>
+            <field name="code">salida_examenes_titulo</field>
+            <field name="report_code">salida_autorizacion_examenes_retiro</field>
+            <field name="content">AUTORIZACIÓN PARA REALIZACIÓN DE EXÁMENES DE RETIRO</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">12</field>
+        </record>
+
+        <record id="template_salida_examenes_intro" model="employee.report.template">
+            <field name="name">Salida Exámenes - Párrafo Introductorio</field>
+            <field name="code">salida_examenes_intro</field>
+            <field name="report_code">salida_autorizacion_examenes_retiro</field>
+            <field name="content">Por medio de la presente, {{employee_name}}, identificado(a) con cédula {{employee_id}}, autorizo a {{company_name}} para realizar los exámenes de salud ocupacional requeridos para el proceso de retiro, incluyendo examen médico, audiometría, espirometría y demás que considere necesarios.</field>
+            <field name="bold_words">{{employee_name}},{{company_name}}</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">11</field>
+        </record>
+
+        <record id="template_salida_examenes_autorizacion" model="employee.report.template">
+            <field name="name">Salida Exámenes - Autorización Datos</field>
+            <field name="code">salida_examenes_autorizacion</field>
+            <field name="report_code">salida_autorizacion_examenes_retiro</field>
+            <field name="content">Autorizo el uso de mis datos personales y resultados de exámenes para propósitos de salud ocupacional y cumplimiento de normatividad legal en materia laboral.</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">11</field>
+        </record>
+
+        <record id="template_salida_examenes_firma_empleado" model="employee.report.template">
+            <field name="name">Salida Exámenes - Firma Empleado</field>
+            <field name="code">salida_examenes_firma_empleado</field>
+            <field name="report_code">salida_autorizacion_examenes_retiro</field>
+            <field name="content">FIRMA EMPLEADO
+
+_______________________________
+{employee_name}
+Fecha: ________________</field>
+            <field name="bold_words">{employee_name}</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">9</field>
+        </record>
+
+    </data>
+</odoo>

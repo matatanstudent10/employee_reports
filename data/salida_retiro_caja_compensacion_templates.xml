@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- RETIRO CAJA COMPENSACIÓN - PLANTILLAS -->
+
+        <record id="template_salida_caja_comp_titulo_senor" model="employee.report.template">
+            <field name="name">Salida Caja Comp - Título Señor</field>
+            <field name="code">salida_caja_comp_titulo_senor</field>
+            <field name="report_code">salida_retiro_caja_compensacion</field>
+            <field name="content">Señor(a):</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">11</field>
+        </record>
+
+        <record id="template_salida_caja_comp_saludo" model="employee.report.template">
+            <field name="name">Salida Caja Comp - Saludo</field>
+            <field name="code">salida_caja_comp_saludo</field>
+            <field name="report_code">salida_retiro_caja_compensacion</field>
+            <field name="content">Respetado(a) señor(a):</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">11</field>
+        </record>
+
+        <record id="template_salida_caja_comp_informacion" model="employee.report.template">
+            <field name="name">Salida Caja Comp - Información Cesantías</field>
+            <field name="code">salida_caja_comp_informacion</field>
+            <field name="report_code">salida_retiro_caja_compensacion</field>
+            <field name="content">Le informamos que de acuerdo a Ley 1636 de 2013 usted podría tener derecho a los beneficios que ofrece el Fondo de Solidaridad de Fomento al Empleo y Protección al Cesante, para verificar el cumplimiento de los requisitos y mayor información comuníquese al teléfono {{telefono_comfenalco}}, o con la asesora {{nombre_asesor}} al celular {{telefono_asesor}}, también puede dirigirse a un centro de servicios de la Caja de Compensación {{nombre_caja}}.</field>
+            <field name="bold_words">{{telefono_comfenalco}},{{nombre_asesor}},{{telefono_asesor}},{{nombre_caja}}</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">11</field>
+        </record>
+
+        <record id="template_salida_caja_comp_cierre" model="employee.report.template">
+            <field name="name">Salida Caja Comp - Cierre</field>
+            <field name="code">salida_caja_comp_cierre</field>
+            <field name="report_code">salida_retiro_caja_compensacion</field>
+            <field name="content">Cordialmente,</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">11</field>
+        </record>
+
+        <record id="template_salida_caja_comp_firma" model="employee.report.template">
+            <field name="name">Salida Caja Comp - Firma Representante</field>
+            <field name="code">salida_caja_comp_firma</field>
+            <field name="report_code">salida_retiro_caja_compensacion</field>
+            <field name="content">LAURA RODRIGUEZ PADILLA
+Directora de Gestión Humana
+
+Recibido: ___________________________
+C.C</field>
+            <field name="bold_words">LAURA RODRIGUEZ PADILLA,Directora de Gestión Humana</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">11</field>
+        </record>
+
+    </data>
+</odoo>

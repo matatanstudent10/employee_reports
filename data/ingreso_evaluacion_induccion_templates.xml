@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- EVALUACIÓN INDUCCIÓN - PLANTILLAS -->
+
+        <record id="template_evaluacion_induccion_titulo" model="employee.report.template">
+            <field name="name">Evaluación Inducción - Título</field>
+            <field name="code">ingreso_evaluacion_induccion_titulo</field>
+            <field name="report_code">ingreso_evaluacion_induccion</field>
+            <field name="content">EVALUACIÓN DE LA INDUCCIÓN</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">14</field>
+        </record>
+
+        <record id="template_evaluacion_induccion_instrucciones" model="employee.report.template">
+            <field name="name">Evaluación Inducción - Instrucciones</field>
+            <field name="code">ingreso_evaluacion_induccion_instrucciones</field>
+            <field name="report_code">ingreso_evaluacion_induccion</field>
+            <field name="content">INSTRUCCIONES: Responde las siguientes preguntas de acuerdo a tu experiencia y conocimiento adquirido durante el proceso de inducción.</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">10</field>
+        </record>
+
+        <record id="template_evaluacion_induccion_escala" model="employee.report.template">
+            <field name="name">Evaluación Inducción - Escala Calificación</field>
+            <field name="code">ingreso_evaluacion_induccion_escala</field>
+            <field name="report_code">ingreso_evaluacion_induccion</field>
+            <field name="content">ESCALA DE CALIFICACIÓN: 5 = Excelente, 4 = Muy Bueno, 3 = Bueno, 2 = Regular, 1 = Deficiente</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">9</field>
+        </record>
+
+        <record id="template_evaluacion_induccion_agradecimiento" model="employee.report.template">
+            <field name="name">Evaluación Inducción - Agradecimiento</field>
+            <field name="code">ingreso_evaluacion_induccion_agradecimiento</field>
+            <field name="report_code">ingreso_evaluacion_induccion</field>
+            <field name="content">Agradecemos tu participación y retroalimentación. Tu opinión es muy importante para mejorar nuestro proceso de inducción.</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">9</field>
+        </record>
+
+        <record id="template_evaluacion_induccion_firma_empleado" model="employee.report.template">
+            <field name="name">Evaluación Inducción - Firma Empleado</field>
+            <field name="code">ingreso_evaluacion_induccion_firma_empleado</field>
+            <field name="report_code">ingreso_evaluacion_induccion</field>
+            <field name="content">FIRMA EMPLEADO: ________________________     FECHA: ________________</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">9</field>
+        </record>
+
+        <record id="template_evaluacion_induccion_firma_responsable" model="employee.report.template">
+            <field name="name">Evaluación Inducción - Firma Responsable</field>
+            <field name="code">ingreso_evaluacion_induccion_firma_responsable</field>
+            <field name="report_code">ingreso_evaluacion_induccion</field>
+            <field name="content">FIRMA RESPONSABLE INDUCCIÓN: ________________________     FECHA: ________________</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">9</field>
+        </record>
+
+    </data>
+</odoo>

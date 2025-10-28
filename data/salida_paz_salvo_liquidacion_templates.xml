@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- PAZ Y SALVO LIQUIDACIÓN - PLANTILLAS -->
+
+        <record id="template_salida_paz_salvo_titulo" model="employee.report.template">
+            <field name="name">Salida Paz y Salvo - Título</field>
+            <field name="code">salida_paz_salvo_titulo</field>
+            <field name="report_code">salida_paz_salvo_liquidacion</field>
+            <field name="content">CERTIFICADO DE PAZ Y SALVO</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">14</field>
+        </record>
+
+        <record id="template_salida_paz_salvo_encabezado" model="employee.report.template">
+            <field name="name">Salida Paz y Salvo - Encabezado</field>
+            <field name="code">salida_paz_salvo_encabezado</field>
+            <field name="report_code">salida_paz_salvo_liquidacion</field>
+            <field name="content">Por este medio, {{company_name}} certifica que el empleado {{employee_name}}, identificado con cédula {{employee_id}}, quien laboró en nuestra empresa desde {{start_date}} hasta {{end_date}}, ha cumplido satisfactoriamente con todas las obligaciones laborales y ha recibido la totalidad de sus prestaciones sociales y liquidación final.</field>
+            <field name="bold_words">{{company_name}},{{employee_name}}</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">11</field>
+        </record>
+
+        <record id="template_salida_paz_salvo_detalles" model="employee.report.template">
+            <field name="name">Salida Paz y Salvo - Detalles Pagados</field>
+            <field name="code">salida_paz_salvo_detalles</field>
+            <field name="report_code">salida_paz_salvo_liquidacion</field>
+            <field name="content">El empleado ha recibido el pago de: vacaciones, prima de servicios, cesantías, auxilio de cesantía, bonificaciones y demás prestaciones legales que le corresponden.</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">11</field>
+        </record>
+
+        <record id="template_salida_paz_salvo_declaracion" model="employee.report.template">
+            <field name="name">Salida Paz y Salvo - Declaración</field>
+            <field name="code">salida_paz_salvo_declaracion</field>
+            <field name="report_code">salida_paz_salvo_liquidacion</field>
+            <field name="content">Se deja constancia de que el empleado no tiene acreencias ni reclamos pendientes contra la empresa por concepto alguno derivado de su relación laboral.</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">11</field>
+        </record>
+
+        <record id="template_salida_paz_salvo_firma_empresa" model="employee.report.template">
+            <field name="name">Salida Paz y Salvo - Firma Empresa</field>
+            <field name="code">salida_paz_salvo_firma_empresa</field>
+            <field name="report_code">salida_paz_salvo_liquidacion</field>
+            <field name="content">FIRMA REPRESENTANTE EMPRESA
+
+_______________________________
+Autorizado por Recursos Humanos
+Fecha: ________________</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">9</field>
+        </record>
+
+    </data>
+</odoo>

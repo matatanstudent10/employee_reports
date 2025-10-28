@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- CARTAS PRÓRROGA - PLANTILLAS -->
+
+        <record id="template_prorroga_respetado" model="employee.report.template">
+            <field name="name">Prórroga - Respetado Señor</field>
+            <field name="code">ingreso_cartas_prorroga_respetado</field>
+            <field name="report_code">ingreso_cartas_prorroga</field>
+            <field name="content">Respetado Señor:</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">12</field>
+        </record>
+
+        <record id="template_prorroga_mensaje" model="employee.report.template">
+            <field name="name">Prórroga - Mensaje Principal</field>
+            <field name="code">ingreso_cartas_prorroga_mensaje</field>
+            <field name="report_code">ingreso_cartas_prorroga</field>
+            <field name="content">Se le informa que su contrato de trabajo se le termina el próximo {fecha_terminacion}.</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">12</field>
+        </record>
+
+        <record id="template_prorroga_gracias" model="employee.report.template">
+            <field name="name">Prórroga - Gracias</field>
+            <field name="code">ingreso_cartas_prorroga_gracias</field>
+            <field name="report_code">ingreso_cartas_prorroga</field>
+            <field name="content">Por sus servicios, gracias.</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">12</field>
+        </record>
+
+        <record id="template_prorroga_firma_nombre" model="employee.report.template">
+            <field name="name">Prórroga - Firma Nombre</field>
+            <field name="code">ingreso_cartas_prorroga_firma_nombre</field>
+            <field name="report_code">ingreso_cartas_prorroga</field>
+            <field name="content">LAURA RODRIGUEZ PADILLA</field>
+            <field name="bold_words">LAURA RODRIGUEZ PADILLA</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">12</field>
+        </record>
+
+        <record id="template_prorroga_firma_cargo" model="employee.report.template">
+            <field name="name">Prórroga - Firma Cargo</field>
+            <field name="code">ingreso_cartas_prorroga_firma_cargo</field>
+            <field name="report_code">ingreso_cartas_prorroga</field>
+            <field name="content">Directora de Gestión Humana</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">12</field>
+        </record>
+
+    </data>
+</odoo>

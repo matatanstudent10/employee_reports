@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- LISTA CHEQUEO RETIRO - PLANTILLAS -->
+
+        <record id="template_salida_lista_retiro_titulo" model="employee.report.template">
+            <field name="name">Salida Lista Retiro - Título</field>
+            <field name="code">salida_lista_retiro_titulo</field>
+            <field name="report_code">salida_lista_chequeo_retiro</field>
+            <field name="content">LISTA DE CHEQUEO DE RETIRO DE EMPRESA</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">11</field>
+        </record>
+
+        <record id="template_salida_lista_retiro_info_empleado" model="employee.report.template">
+            <field name="name">Salida Lista Retiro - Información Empleado</field>
+            <field name="code">salida_lista_retiro_info_empleado</field>
+            <field name="report_code">salida_lista_chequeo_retiro</field>
+            <field name="content">INFORMACIÓN DEL EMPLEADO QUE SE RETIRA</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">10</field>
+        </record>
+
+        <record id="template_salida_lista_retiro_elementos" model="employee.report.template">
+            <field name="name">Salida Lista Retiro - Elementos a Entregar</field>
+            <field name="code">salida_lista_retiro_elementos</field>
+            <field name="report_code">salida_lista_chequeo_retiro</field>
+            <field name="content">ELEMENTOS A ENTREGAR</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">10</field>
+        </record>
+
+        <record id="template_salida_lista_retiro_firma_empleado" model="employee.report.template">
+            <field name="name">Salida Lista Retiro - Firma Empleado</field>
+            <field name="code">salida_lista_retiro_firma_empleado</field>
+            <field name="report_code">salida_lista_chequeo_retiro</field>
+            <field name="content">FIRMA EMPLEADO
+
+_______________________________
+{employee_name}
+Fecha: ________________</field>
+            <field name="bold_words">{employee_name}</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">9</field>
+        </record>
+
+        <record id="template_salida_lista_retiro_firma_rh" model="employee.report.template">
+            <field name="name">Salida Lista Retiro - Firma RH</field>
+            <field name="code">salida_lista_retiro_firma_rh</field>
+            <field name="report_code">salida_lista_chequeo_retiro</field>
+            <field name="content">FIRMA RESPONSABLE RECURSOS HUMANOS
+
+_______________________________
+Responsable RH
+Fecha: ________________</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">9</field>
+        </record>
+
+    </data>
+</odoo>

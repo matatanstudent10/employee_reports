@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- REPORTE DE INGRESO - PLANTILLAS -->
+
+        <record id="template_reporte_ingreso_titulo" model="employee.report.template">
+            <field name="name">Reporte Ingreso - Título</field>
+            <field name="code">ingreso_reporte_ingreso_titulo</field>
+            <field name="report_code">ingreso_reporte_ingreso</field>
+            <field name="content">REPORTE DE INGRESO</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">14</field>
+        </record>
+
+        <record id="template_reporte_ingreso_encabezado" model="employee.report.template">
+            <field name="name">Reporte Ingreso - Encabezado</field>
+            <field name="code">ingreso_reporte_ingreso_encabezado</field>
+            <field name="report_code">ingreso_reporte_ingreso</field>
+            <field name="content">Código: FGH-02
+Versión: 03
+Fecha de vigencia: 15/01/2024</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">8</field>
+        </record>
+
+        <record id="template_reporte_ingreso_datos_empleado" model="employee.report.template">
+            <field name="name">Reporte Ingreso - Datos del Empleado</field>
+            <field name="code">ingreso_reporte_ingreso_datos_empleado</field>
+            <field name="report_code">ingreso_reporte_ingreso</field>
+            <field name="content">INFORMACIÓN DEL EMPLEADO</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">11</field>
+        </record>
+
+        <record id="template_reporte_ingreso_datos_laborales" model="employee.report.template">
+            <field name="name">Reporte Ingreso - Datos Laborales</field>
+            <field name="code">ingreso_reporte_ingreso_datos_laborales</field>
+            <field name="report_code">ingreso_reporte_ingreso</field>
+            <field name="content">INFORMACIÓN LABORAL</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">11</field>
+        </record>
+
+        <record id="template_reporte_ingreso_beneficios" model="employee.report.template">
+            <field name="name">Reporte Ingreso - Beneficios</field>
+            <field name="code">ingreso_reporte_ingreso_beneficios</field>
+            <field name="report_code">ingreso_reporte_ingreso</field>
+            <field name="content">BENEFICIOS Y PRESTACIONES</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">11</field>
+        </record>
+
+        <record id="template_reporte_ingreso_responsabilidades" model="employee.report.template">
+            <field name="name">Reporte Ingreso - Responsabilidades</field>
+            <field name="code">ingreso_reporte_ingreso_responsabilidades</field>
+            <field name="report_code">ingreso_reporte_ingreso</field>
+            <field name="content">RESPONSABILIDADES DEL EMPLEADO</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">11</field>
+        </record>
+
+        <record id="template_reporte_ingreso_firma_empleado" model="employee.report.template">
+            <field name="name">Reporte Ingreso - Firma Empleado</field>
+            <field name="code">ingreso_reporte_ingreso_firma_empleado</field>
+            <field name="report_code">ingreso_reporte_ingreso</field>
+            <field name="content">FIRMA DEL EMPLEADO
+
+_______________________________
+{nombre_empleado}
+C.C: {cedula}</field>
+            <field name="bold_words">{nombre_empleado},{cedula}</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">9</field>
+        </record>
+
+        <record id="template_reporte_ingreso_firma_supervisor" model="employee.report.template">
+            <field name="name">Reporte Ingreso - Firma Supervisor</field>
+            <field name="code">ingreso_reporte_ingreso_firma_supervisor</field>
+            <field name="report_code">ingreso_reporte_ingreso</field>
+            <field name="content">FIRMA DEL SUPERVISOR
+
+_______________________________
+Supervisor</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">9</field>
+        </record>
+
+        <record id="template_reporte_ingreso_firma_rh" model="employee.report.template">
+            <field name="name">Reporte Ingreso - Firma RH</field>
+            <field name="code">ingreso_reporte_ingreso_firma_rh</field>
+            <field name="report_code">ingreso_reporte_ingreso</field>
+            <field name="content">FIRMA DEL ÁREA DE RECURSOS HUMANOS
+
+_______________________________
+Responsable RH</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">9</field>
+        </record>
+
+    </data>
+</odoo>

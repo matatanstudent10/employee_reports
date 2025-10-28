@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- RETIRO CESANTÍAS DESVINCULACIÓN - PLANTILLAS -->
+
+        <record id="template_salida_cesantias_desvincul_fecha" model="employee.report.template">
+            <field name="name">Salida Cesantías Desvinc - Fecha</field>
+            <field name="code">salida_cesantias_desvincul_fecha</field>
+            <field name="report_code">salida_retiro_cesantias_desvinculacion</field>
+            <field name="content">Medellín, {{fecha_actual}}</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">12</field>
+        </record>
+
+        <record id="template_salida_cesantias_desvincul_titulo" model="employee.report.template">
+            <field name="name">Salida Cesantías Desvinc - Título</field>
+            <field name="code">salida_cesantias_desvincul_titulo</field>
+            <field name="report_code">salida_retiro_cesantias_desvinculacion</field>
+            <field name="content">Señores
+{{nombre_fondo}}
+Medellín</field>
+            <field name="bold_words">{{nombre_fondo}}</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">12</field>
+        </record>
+
+        <record id="template_salida_cesantias_desvincul_referencia" model="employee.report.template">
+            <field name="name">Salida Cesantías Desvinc - Referencia</field>
+            <field name="code">salida_cesantias_desvincul_referencia</field>
+            <field name="report_code">salida_retiro_cesantias_desvinculacion</field>
+            <field name="content">REF: CERTIFICACIÓN</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">12</field>
+        </record>
+
+        <record id="template_salida_cesantias_desvincul_certificamos" model="employee.report.template">
+            <field name="name">Salida Cesantías Desvinc - Párrafo Certificamos</field>
+            <field name="code">salida_cesantias_desvincul_certificamos</field>
+            <field name="report_code">salida_retiro_cesantias_desvinculacion</field>
+            <field name="content">Certificamos que {{employee_name}}, identificado con la Cédula de Ciudadanía No. {{employee_id}}, estuvo vinculado a la empresa desde el {{start_date}} hasta el {{end_date}}.</field>
+            <field name="bold_words">{{employee_name}},{{employee_id}},{{start_date}},{{end_date}}</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">12</field>
+        </record>
+
+        <record id="template_salida_cesantias_desvincul_objetivo" model="employee.report.template">
+            <field name="name">Salida Cesantías Desvinc - Objetivo</field>
+            <field name="code">salida_cesantias_desvincul_objetivo</field>
+            <field name="report_code">salida_retiro_cesantias_desvinculacion</field>
+            <field name="content">Este certificado se expide para efectos de entrega de cesantías.</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">12</field>
+        </record>
+
+        <record id="template_salida_cesantias_desvincul_cierre" model="employee.report.template">
+            <field name="name">Salida Cesantías Desvinc - Cierre</field>
+            <field name="code">salida_cesantias_desvincul_cierre</field>
+            <field name="report_code">salida_retiro_cesantias_desvinculacion</field>
+            <field name="content">Cordialmente,</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">12</field>
+        </record>
+
+        <record id="template_salida_cesantias_desvincul_firma" model="employee.report.template">
+            <field name="name">Salida Cesantías Desvinc - Firma Representante</field>
+            <field name="code">salida_cesantias_desvincul_firma</field>
+            <field name="report_code">salida_retiro_cesantias_desvinculacion</field>
+            <field name="content">LAURA RODRIGUEZ PADILLA
+Directora de Gestión Humana
+
+Recibido: _____________________________
+C.C</field>
+            <field name="bold_words">LAURA RODRIGUEZ PADILLA,Directora de Gestión Humana</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">12</field>
+        </record>
+
+    </data>
+</odoo>

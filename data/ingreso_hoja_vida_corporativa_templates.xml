@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- HOJA DE VIDA CORPORATIVA - PLANTILLAS -->
+
+        <record id="template_hoja_vida_titulo" model="employee.report.template">
+            <field name="name">Hoja Vida - Título</field>
+            <field name="code">ingreso_hoja_vida_titulo</field>
+            <field name="report_code">ingreso_hoja_vida_corporativa</field>
+            <field name="content">HOJA DE VIDA CORPORATIVA</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">14</field>
+        </record>
+
+        <record id="template_hoja_vida_encabezado" model="employee.report.template">
+            <field name="name">Hoja Vida - Encabezado Código Fecha</field>
+            <field name="code">ingreso_hoja_vida_encabezado</field>
+            <field name="report_code">ingreso_hoja_vida_corporativa</field>
+            <field name="content">Código: FGH-11
+Fecha de vigencia: 04/08/2025</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">8</field>
+        </record>
+
+        <record id="template_hoja_vida_info_personal" model="employee.report.template">
+            <field name="name">Hoja Vida - Información Personal Título</field>
+            <field name="code">ingreso_hoja_vida_info_personal</field>
+            <field name="report_code">ingreso_hoja_vida_corporativa</field>
+            <field name="content">INFORMACIÓN PERSONAL</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">11</field>
+        </record>
+
+        <record id="template_hoja_vida_info_laboral" model="employee.report.template">
+            <field name="name">Hoja Vida - Información Laboral Título</field>
+            <field name="code">ingreso_hoja_vida_info_laboral</field>
+            <field name="report_code">ingreso_hoja_vida_corporativa</field>
+            <field name="content">INFORMACIÓN LABORAL</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">11</field>
+        </record>
+
+        <record id="template_hoja_vida_formacion" model="employee.report.template">
+            <field name="name">Hoja Vida - Formación Académica Título</field>
+            <field name="code">ingreso_hoja_vida_formacion</field>
+            <field name="report_code">ingreso_hoja_vida_corporativa</field>
+            <field name="content">FORMACIÓN ACADÉMICA</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">11</field>
+        </record>
+
+        <record id="template_hoja_vida_experiencia" model="employee.report.template">
+            <field name="name">Hoja Vida - Experiencia Laboral Título</field>
+            <field name="code">ingreso_hoja_vida_experiencia</field>
+            <field name="report_code">ingreso_hoja_vida_corporativa</field>
+            <field name="content">EXPERIENCIA LABORAL</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">11</field>
+        </record>
+
+        <record id="template_hoja_vida_competencias" model="employee.report.template">
+            <field name="name">Hoja Vida - Competencias Título</field>
+            <field name="code">ingreso_hoja_vida_competencias</field>
+            <field name="report_code">ingreso_hoja_vida_corporativa</field>
+            <field name="content">COMPETENCIAS Y HABILIDADES</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">11</field>
+        </record>
+
+        <record id="template_hoja_vida_idiomas" model="employee.report.template">
+            <field name="name">Hoja Vida - Idiomas Título</field>
+            <field name="code">ingreso_hoja_vida_idiomas</field>
+            <field name="report_code">ingreso_hoja_vida_corporativa</field>
+            <field name="content">IDIOMAS</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">11</field>
+        </record>
+
+        <record id="template_hoja_vida_firma_empleado" model="employee.report.template">
+            <field name="name">Hoja Vida - Firma Empleado</field>
+            <field name="code">ingreso_hoja_vida_firma_empleado</field>
+            <field name="report_code">ingreso_hoja_vida_corporativa</field>
+            <field name="content">FIRMA EMPLEADO
+
+_______________________________
+{employee_name}
+C.C: {employee_id}</field>
+            <field name="bold_words">{employee_name},{employee_id}</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">9</field>
+        </record>
+
+        <record id="template_hoja_vida_firma_rh" model="employee.report.template">
+            <field name="name">Hoja Vida - Firma RH</field>
+            <field name="code">ingreso_hoja_vida_firma_rh</field>
+            <field name="report_code">ingreso_hoja_vida_corporativa</field>
+            <field name="content">FIRMA RESPONSABLE RECURSOS HUMANOS
+
+_______________________________
+Responsable RH</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">9</field>
+        </record>
+
+        <record id="template_hoja_vida_nota" model="employee.report.template">
+            <field name="name">Hoja Vida - Nota Final</field>
+            <field name="code">ingreso_hoja_vida_nota</field>
+            <field name="report_code">ingreso_hoja_vida_corporativa</field>
+            <field name="content">NOTA: Esta hoja de vida corporativa es un documento oficial que forma parte del archivo del empleado y debe ser conservada por el Departamento de Recursos Humanos.</field>
+            <field name="font_name">Gisha</field>
+            <field name="font_size">8</field>
+        </record>
+
+    </data>
+</odoo>

@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- CONTRATO LABORAL - PLANTILLAS -->
+
+        <record id="template_contrato_titulo" model="employee.report.template">
+            <field name="name">Contrato - Título</field>
+            <field name="code">ingreso_contrato_titulo</field>
+            <field name="report_code">ingreso_contrato_laboral</field>
+            <field name="content">CONTRATO INDIVIDUAL DE TRABAJO CELEBRADO A TÉRMINO INDEFINIDO</field>
+            <field name="font_name">Calibri</field>
+            <field name="font_size">12</field>
+        </record>
+
+        <record id="template_contrato_intro" model="employee.report.template">
+            <field name="name">Contrato - Párrafo Introductorio</field>
+            <field name="code">ingreso_contrato_intro</field>
+            <field name="report_code">ingreso_contrato_laboral</field>
+            <field name="content">Entre los suscritos, {{company_name}}, identificada con el NIT {{company_vat}}, con domicilio principal en la ciudad de Medellín, representada legalmente por {{representative_name}}, identificado(a) con cédula de ciudadanía {{representative_id}}, quien para los efectos del presente contrato se denominará EL EMPLEADOR; y {{employee_name}}, identificado(a) con cédula de ciudadanía {{employee_id}}, quien para los efectos del presente contrato se denominará EL EMPLEADO, acuerdan celebrar el presente contrato individual de trabajo a término indefinido, conforme a las siguientes clausulas:</field>
+            <field name="bold_words">{{company_name}},EL EMPLEADOR,{{employee_name}},EL EMPLEADO</field>
+            <field name="font_name">Calibri</field>
+            <field name="font_size">11</field>
+        </record>
+
+        <record id="template_contrato_clausula_1" model="employee.report.template">
+            <field name="name">Contrato - Clausula 1 Vigencia</field>
+            <field name="code">ingreso_contrato_clausula_1</field>
+            <field name="report_code">ingreso_contrato_laboral</field>
+            <field name="content">CLAUSULA 1 - VIGENCIA: El presente contrato entra en vigencia a partir del {{start_date}} y por tratarse de un contrato a término indefinido, permanecerá vigente mientras las partes lo deseen, salvo lo dispuesto en el Código Sustantivo del Trabajo.</field>
+            <field name="font_name">Calibri</field>
+            <field name="font_size">11</field>
+        </record>
+
+        <record id="template_contrato_clausula_2" model="employee.report.template">
+            <field name="name">Contrato - Clausula 2 Cargo</field>
+            <field name="code">ingreso_contrato_clausula_2</field>
+            <field name="report_code">ingreso_contrato_laboral</field>
+            <field name="content">CLAUSULA 2 - CARGO Y FUNCIONES: El EMPLEADO desempeñará el cargo de {{job_title}}, ejecutando las funciones propias del mismo conforme a los reglamentos, instrucciones y disposiciones impartidas por EL EMPLEADOR.</field>
+            <field name="font_name">Calibri</field>
+            <field name="font_size">11</field>
+        </record>
+
+        <record id="template_contrato_clausula_3" model="employee.report.template">
+            <field name="name">Contrato - Clausula 3 Lugar de Trabajo</field>
+            <field name="code">ingreso_contrato_clausula_3</field>
+            <field name="report_code">ingreso_contrato_laboral</field>
+            <field name="content">CLAUSULA 3 - LUGAR DE TRABAJO: El EMPLEADO prestará sus servicios en las instalaciones de EL EMPLEADOR ubicadas en {{workplace}}, o en el lugar que EL EMPLEADOR determine.</field>
+            <field name="font_name">Calibri</field>
+            <field name="font_size">11</field>
+        </record>
+
+        <record id="template_contrato_clausula_4" model="employee.report.template">
+            <field name="name">Contrato - Clausula 4 Jornada de Trabajo</field>
+            <field name="code">ingreso_contrato_clausula_4</field>
+            <field name="report_code">ingreso_contrato_laboral</field>
+            <field name="content">CLAUSULA 4 - JORNADA DE TRABAJO: La jornada de trabajo será de {{working_hours}} horas diarias, distribuidas de lunes a viernes de {{start_time}} a {{end_time}}, o según lo requiera EL EMPLEADOR, conforme a la legislación laboral vigente.</field>
+            <field name="font_name">Calibri</field>
+            <field name="font_size">11</field>
+        </record>
+
+        <record id="template_contrato_clausula_5" model="employee.report.template">
+            <field name="name">Contrato - Clausula 5 Remuneración</field>
+            <field name="code">ingreso_contrato_clausula_5</field>
+            <field name="report_code">ingreso_contrato_laboral</field>
+            <field name="content">CLAUSULA 5 - REMUNERACIÓN: EL EMPLEADOR cancelará al EMPLEADO por sus servicios una remuneración mensual de ${{salary}}, pagadera en forma quincenal o mensual, según EL EMPLEADOR lo determine. El salario incluye todas las prestaciones legales.</field>
+            <field name="font_name">Calibri</field>
+            <field name="font_size">11</field>
+        </record>
+
+        <record id="template_contrato_clausula_6" model="employee.report.template">
+            <field name="name">Contrato - Clausula 6 Prestaciones Sociales</field>
+            <field name="code">ingreso_contrato_clausula_6</field>
+            <field name="report_code">ingreso_contrato_laboral</field>
+            <field name="content">CLAUSULA 6 - PRESTACIONES SOCIALES: El EMPLEADO gozará de todas las prestaciones y beneficios establecidos en la legislación laboral colombiana, incluyendo vacaciones, prima de servicios, cesantías y demás beneficios legales.</field>
+            <field name="font_name">Calibri</field>
+            <field name="font_size">11</field>
+        </record>
+
+        <record id="template_contrato_clausula_7" model="employee.report.template">
+            <field name="name">Contrato - Clausula 7 Afiliación a Seguridad Social</field>
+            <field name="code">ingreso_contrato_clausula_7</field>
+            <field name="report_code">ingreso_contrato_laboral</field>
+            <field name="content">CLAUSULA 7 - AFILIACIÓN A SEGURIDAD SOCIAL: EL EMPLEADOR afiliará al EMPLEADO a los sistemas de seguridad social obligatorios (salud, pensión y riesgos laborales) desde el primer día de labores, conforme a la ley.</field>
+            <field name="font_name">Calibri</field>
+            <field name="font_size">11</field>
+        </record>
+
+        <record id="template_contrato_clausula_8" model="employee.report.template">
+            <field name="name">Contrato - Clausula 8 Derechos</field>
+            <field name="code">ingreso_contrato_clausula_8</field>
+            <field name="report_code">ingreso_contrato_laboral</field>
+            <field name="content">CLAUSULA 8 - DERECHOS: El EMPLEADO tiene derecho a permiso remunerado para atender asuntos particulares urgentes, descansos, permisos de maternidad/paternidad y demás derechos consagrados en la ley.</field>
+            <field name="font_name">Calibri</field>
+            <field name="font_size">11</field>
+        </record>
+
+        <record id="template_contrato_clausula_9" model="employee.report.template">
+            <field name="name">Contrato - Clausula 9 Obligaciones Empleador</field>
+            <field name="code">ingreso_contrato_clausula_9</field>
+            <field name="report_code">ingreso_contrato_laboral</field>
+            <field name="content">CLAUSULA 9 - OBLIGACIONES DE EL EMPLEADOR: El EMPLEADOR se compromete a suministrar al EMPLEADO los elementos, herramientas y equipos necesarios para el desempeño de sus funciones, mantener condiciones seguras de trabajo y proporcionar capacitación necesaria.</field>
+            <field name="font_name">Calibri</field>
+            <field name="font_size">11</field>
+        </record>
+
+        <record id="template_contrato_clausula_10" model="employee.report.template">
+            <field name="name">Contrato - Clausula 10 Obligaciones Empleado</field>
+            <field name="code">ingreso_contrato_clausula_10</field>
+            <field name="report_code">ingreso_contrato_laboral</field>
+            <field name="content">CLAUSULA 10 - OBLIGACIONES DEL EMPLEADO: El EMPLEADO se compromete a cumplir las órdenes y reglamentaciones de EL EMPLEADOR, guardar la debida discreción sobre información confidencial, cuidar los bienes de la empresa y observar buena conducta.</field>
+            <field name="font_name">Calibri</field>
+            <field name="font_size">11</field>
+        </record>
+
+        <record id="template_contrato_clausula_11" model="employee.report.template">
+            <field name="name">Contrato - Clausula 11 Confidencialidad</field>
+            <field name="code">ingreso_contrato_clausula_11</field>
+            <field name="report_code">ingreso_contrato_laboral</field>
+            <field name="content">CLAUSULA 11 - CONFIDENCIALIDAD: El EMPLEADO se compromete a guardar absoluta confidencialidad sobre la información, procesos y secretos comerciales de EL EMPLEADOR, obligación que se mantiene aún después de la terminación del contrato.</field>
+            <field name="font_name">Calibri</field>
+            <field name="font_size">11</field>
+        </record>
+
+        <record id="template_contrato_clausula_12" model="employee.report.template">
+            <field name="name">Contrato - Clausula 12 Propiedad Intelectual</field>
+            <field name="code">ingreso_contrato_clausula_12</field>
+            <field name="report_code">ingreso_contrato_laboral</field>
+            <field name="content">CLAUSULA 12 - PROPIEDAD INTELECTUAL: Todos los trabajos, creaciones e inventos desarrollados por el EMPLEADO en el ejercicio de sus funciones serán propiedad exclusiva de EL EMPLEADOR.</field>
+            <field name="font_name">Calibri</field>
+            <field name="font_size">11</field>
+        </record>
+
+        <record id="template_contrato_clausula_13" model="employee.report.template">
+            <field name="name">Contrato - Clausula 13 Antecedentes</field>
+            <field name="code">ingreso_contrato_clausula_13</field>
+            <field name="report_code">ingreso_contrato_laboral</field>
+            <field name="content">CLAUSULA 13 - ANTECEDENTES PENALES: El EMPLEADO declara que no ha sido condenado por delito que amerite pena corporal y autoriza a EL EMPLEADOR a verificar sus antecedentes penales y judiciales.</field>
+            <field name="font_name">Calibri</field>
+            <field name="font_size">11</field>
+        </record>
+
+        <record id="template_contrato_clausula_14" model="employee.report.template">
+            <field name="name">Contrato - Clausula 14 Salud y Seguridad</field>
+            <field name="code">ingreso_contrato_clausula_14</field>
+            <field name="report_code">ingreso_contrato_laboral</field>
+            <field name="content">CLAUSULA 14 - SALUD Y SEGURIDAD EN EL TRABAJO: El EMPLEADO se compromete a cumplir con todas las normas de salud y seguridad establecidas por EL EMPLEADOR, participar en capacitaciones y usar elementos de protección personal.</field>
+            <field name="font_name">Calibri</field>
+            <field name="font_size">11</field>
+        </record>
+
+        <record id="template_contrato_clausula_15" model="employee.report.template">
+            <field name="name">Contrato - Clausula 15 Causales Terminación</field>
+            <field name="code">ingreso_contrato_clausula_15</field>
+            <field name="report_code">ingreso_contrato_laboral</field>
+            <field name="content">CLAUSULA 15 - CAUSALES DE TERMINACIÓN: El contrato podrá terminar por mutuo acuerdo, por renuncia voluntaria del EMPLEADO, por despido justificado o sin justa causa conforme a la ley, muerte del EMPLEADO o por imposibilidad de seguir prestando servicios.</field>
+            <field name="font_name">Calibri</field>
+            <field name="font_size">11</field>
+        </record>
+
+        <record id="template_contrato_clausula_16" model="employee.report.template">
+            <field name="name">Contrato - Clausula 16 Aviso Previo</field>
+            <field name="code">ingreso_contrato_clausula_16</field>
+            <field name="report_code">ingreso_contrato_laboral</field>
+            <field name="content">CLAUSULA 16 - AVISO PREVIO: Cualquiera de las partes podrá dar por terminado el contrato, dando aviso previo con {{notice_days}} días de anticipación, conforme a lo establecido en la ley.</field>
+            <field name="font_name">Calibri</field>
+            <field name="font_size">11</field>
+        </record>
+
+        <record id="template_contrato_clausula_17" model="employee.report.template">
+            <field name="name">Contrato - Clausula 17 Modificaciones</field>
+            <field name="code">ingreso_contrato_clausula_17</field>
+            <field name="report_code">ingreso_contrato_laboral</field>
+            <field name="content">CLAUSULA 17 - MODIFICACIONES: Cualquier modificación al presente contrato debe ser acordada por escrito entre las partes y suscritas por los representantes autorizados.</field>
+            <field name="font_name">Calibri</field>
+            <field name="font_size">11</field>
+        </record>
+
+        <record id="template_contrato_clausula_18" model="employee.report.template">
+            <field name="name">Contrato - Clausula 18 Legislación Aplicable</field>
+            <field name="code">ingreso_contrato_clausula_18</field>
+            <field name="report_code">ingreso_contrato_laboral</field>
+            <field name="content">CLAUSULA 18 - LEGISLACIÓN APLICABLE: El presente contrato se rige por las leyes de la República de Colombia, especialmente por el Código Sustantivo del Trabajo.</field>
+            <field name="font_name">Calibri</field>
+            <field name="font_size">11</field>
+        </record>
+
+        <record id="template_contrato_clausula_19" model="employee.report.template">
+            <field name="name">Contrato - Clausula 19 Firma</field>
+            <field name="code">ingreso_contrato_clausula_19</field>
+            <field name="report_code">ingreso_contrato_laboral</field>
+            <field name="content">CLAUSULA 19 - FIRMA: Se firma en la ciudad de Medellín, a los {{contract_day}} días del mes de {{contract_month}} de {{contract_year}}, en dos (2) ejemplares del mismo tenor y contenido.</field>
+            <field name="font_name">Calibri</field>
+            <field name="font_size">11</field>
+        </record>
+
+    </data>
+</odoo>
